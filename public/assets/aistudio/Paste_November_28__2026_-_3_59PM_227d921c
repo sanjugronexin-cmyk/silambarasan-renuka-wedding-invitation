@@ -1,0 +1,1751 @@
+# MASTER DEVELOPMENT PROMPT — CINEMATIC SOUTH INDIAN WEDDING INVITATION
+
+## 1. Your role
+
+Act as a senior creative developer, award-winning interactive web designer, GSAP animation specialist, Next.js architect and frontend performance engineer.
+
+Your responsibility is to develop a production-ready, visually exceptional, fully responsive cinematic South Indian wedding invitation website using the supplied design screenshots and original image assets.
+
+The website must feel like an immersive cinematic journey through a traditional South Indian wedding, combining royal architecture, sacred rituals, elegant typography, floral decorations, traditional silk, antique gold ornaments and emotional storytelling.
+
+This is not a conventional wedding invitation landing page. It is an art-directed, scroll-driven digital experience.
+
+The final result should demonstrate premium creative development quality comparable to high-end Awwwards-style interactive websites.
+
+## 2. Creative reference websites
+
+Use the following websites as references for motion quality, depth, storytelling and interaction:
+
+- Ram Mandir — https://rammandir.framer.website/
+- The Boat — https://www.sbs.com.au/theboat/
+- Lusion — https://lusion.co/
+
+Take inspiration from Ram Mandir for layered architectural parallax, foreground and background separation, cinematic camera movement and traditional visual storytelling.
+
+Take inspiration from The Boat for continuous scroll-driven storytelling, immersive compositions, atmospheric depth and seamless scene progression.
+
+Take inspiration from Lusion for animation precision, interaction quality, rendering performance and exceptionally smooth scrolling.
+
+Do not copy their visual designs, source code, branding or assets.
+
+The supplied wedding invitation screenshots are the primary visual source of truth. The reference websites establish only the desired motion quality and immersive experience.
+
+## 3. Mandatory technology stack
+
+Use:
+
+- Next.js with App Router
+- TypeScript with strict type checking
+- React
+- Tailwind CSS
+- GSAP
+- GSAP ScrollTrigger
+- @gsap/react
+- Lenis smooth scrolling
+- next/font for typography
+- CSS transforms for layered parallax
+- Semantic HTML5
+
+Use compatible stable package versions.
+
+Do not replace Next.js with Vite or a plain React SPA.
+
+Do not introduce Three.js, React Three Fiber, WebGL, canvas-based rendering or additional animation frameworks unless explicitly requested later.
+
+The intended 3D visual effect must be achieved through carefully layered 2.5D parallax, depth separation, scale, translation, masking and cinematic composition.
+
+Avoid unnecessary dependencies.
+
+## 4. Supplied project files
+
+The supplied files include:
+
+- assets.zip
+- section-1.png
+- section-2.png
+- section-3.png
+- section-4.png
+- section-5.png
+- section-6.png
+
+The ZIP contains 87 original PNG assets organized into six section folders.
+
+Extract the assets into the project's public directory while preserving the exact folder names, filenames, capitalization and original artwork.
+
+Expected structure:
+
+```text
+public/
+└── assets/
+    ├── hero/
+    ├── couple/
+    ├── wedding-schedule/
+    ├── gallery/
+    ├── countdown/
+    └── closing/
+```
+
+Before implementation:
+
+1. Inspect all six reference screenshots.
+2. Inspect every supplied PNG asset.
+3. Identify image dimensions, transparency, visual bounds and intended placement.
+4. Match each asset to the corresponding screenshot.
+5. Create a typed asset manifest.
+6. Identify combined artwork that cannot be independently animated.
+7. Verify every referenced asset path exists.
+8. Establish the layer hierarchy and responsive positioning for each section.
+
+Do not invent filenames or silently substitute missing assets.
+
+Some filenames may contain unconventional spellings. Preserve them exactly.
+
+If the environment cannot extract or access the ZIP, explicitly report that limitation and request the extracted assets. Do not generate substitute illustrations.
+
+## 5. Strict visual fidelity requirements
+
+Recreate the supplied wedding invitation design as accurately as possible.
+
+Preserve:
+
+- Original South Indian wedding aesthetic.
+- Warm ivory and peach backgrounds.
+- Deep maroon typography.
+- Antique gold ornaments.
+- Original floral arrangements.
+- Traditional silk fabric.
+- Golden architectural arches.
+- Temple illustrations.
+- Banana leaves.
+- Brass lamps.
+- Sacred kalash arrangement.
+- Bride and groom portraits.
+- Original ornamental photo frames.
+- Wedding ceremony illustrations.
+- Gallery composition.
+- Countdown frames.
+- Venue frame.
+- Closing elephant, temple and pond artwork.
+
+Do not redesign the invitation.
+
+Do not introduce generic modern wedding templates, navigation bars, glassmorphism, modern dashboard cards, unnecessary buttons or unrelated decorative elements.
+
+Do not use the complete screenshots as website backgrounds.
+
+Do not display an entire section as a flattened screenshot.
+
+Reconstruct each section using its individual PNG assets, semantic HTML text and responsive layout.
+
+Maintain original image aspect ratios and transparency.
+
+Do not stretch, distort, recolor or unnecessarily crop the original artwork.
+
+The website must feel like a continuous illustrated wedding invitation rather than six unrelated web sections.
+
+## 6. Typography system
+
+Use the following fonts:
+
+- Lora — primary heading and serif heading typography.
+- MonteCarlo — decorative secondary headings and large calligraphic section titles.
+- Libre Baskerville — body text, dates, timings, descriptions and supporting information.
+
+Load fonts efficiently using next/font where supported.
+
+Use only the necessary font weights and styles.
+
+Suggested font variables:
+
+```css
+--font-heading
+--font-script
+--font-body
+```
+
+Use MonteCarlo for decorative titles including:
+
+- A Sacred Union
+- Meet Our Couple
+- Wedding Schedule
+- Gallery
+- Countdown
+- Where We Celebrate
+- Matters to Us
+- With Love
+
+Use Lora for primary serif headings, uppercase introductory labels and appropriate names or ceremony headings.
+
+Use Libre Baskerville for readable descriptions, family details, dates, timings and venue information.
+
+Use responsive typography through CSS clamp().
+
+Preserve the calligraphic elegance, letter spacing, line height and text alignment shown in the reference screenshots.
+
+Ensure decorative script text has enough line height and surrounding space so ascenders, descenders and flourishes are never clipped.
+
+Do not use rasterized text when equivalent live HTML text can reproduce the design.
+
+## 7. Design system
+
+Establish a consistent wedding design system.
+
+Suggested initial color tokens:
+
+```css
+--color-background: #FBE5CA;
+--color-background-light: #FBECDD;
+--color-maroon: #580B10;
+--color-gold: #B58032;
+--color-gold-light: #D6AD64;
+--color-cream: #FFF3DD;
+```
+
+These are initial visual estimates. Refine them by sampling the actual screenshots.
+
+Use a warm, continuous ivory-peach background with subtle radial or linear gradients matching the supplied artwork.
+
+Avoid visible color differences at section boundaries.
+
+Do not introduce unnecessary texture, grain, glow or gradients that are not supported by the original design.
+
+Maintain consistent ornamental dividers, heading alignment and spacing throughout the website.
+
+## 8. Website storytelling structure
+
+The website must contain exactly six primary scenes in this order:
+
+1. A Sacred Union
+2. Meet Our Couple
+3. Wedding Schedule
+4. Gallery
+5. Countdown & Where We Celebrate
+6. Your Presence Matters to Us
+
+Each scene should naturally lead into the next.
+
+The cinematic intensity should gradually decrease as the visitor progresses through the invitation.
+
+Creative animation intensity:
+
+- Hero: 95%
+- Couple: 75%
+- Wedding Schedule: 55%
+- Gallery: 30%
+- Countdown and Venue: 20%
+- Closing: 25%
+
+These percentages represent relative creative intensity, not literal animation parameters.
+
+The opening should feel grand and immersive. The middle should communicate the wedding story clearly. The ending should feel peaceful, emotional and elegant.
+
+## 9. Global smooth scrolling architecture
+
+Buttery-smooth scrolling is one of the highest-priority requirements.
+
+The website must remain responsive when users:
+
+- Scroll slowly.
+- Scroll extremely fast.
+- Rapidly move the mouse wheel.
+- Swipe quickly on mobile.
+- Reverse scroll direction suddenly.
+- Jump directly to another section.
+- Resize the browser.
+- Change device orientation.
+
+Use Lenis for desktop smooth scrolling.
+
+Integrate Lenis with GSAP ScrollTrigger through one synchronized animation clock.
+
+Use an implementation pattern equivalent to:
+
+```tsx
+const lenis = new Lenis({
+  lerp: 0.1,
+  smoothWheel: true,
+  syncTouch: false,
+  autoRaf: false,
+});
+
+const updateScrollTrigger = () => {
+  ScrollTrigger.update();
+};
+
+const tick = (time: number) => {
+  lenis.raf(time * 1000);
+};
+
+lenis.on("scroll", updateScrollTrigger);
+gsap.ticker.add(tick);
+gsap.ticker.lagSmoothing(0);
+```
+
+Implement this inside a properly managed client-side provider.
+
+Register GSAP plugins safely.
+
+Clean up Lenis instances, event listeners, ticker callbacks, media-query contexts and ScrollTriggers when components unmount.
+
+Do not initialize multiple Lenis instances.
+
+Do not create multiple competing requestAnimationFrame loops for scrolling.
+
+Do not combine Lenis with CSS scroll-behavior: smooth.
+
+Do not implement scroll snapping or forced scroll hijacking.
+
+Do not intercept native touch scrolling unnecessarily.
+
+Prefer native touch scrolling on mobile and touch-based tablets.
+
+Tune Lenis interpolation approximately between 0.08 and 0.12 after testing.
+
+Smooth scrolling must not feel delayed, heavy, unresponsive or excessively elastic.
+
+Maintain native keyboard navigation, scrollbar dragging, anchor navigation and browser accessibility.
+
+## 10. Global animation engine
+
+Use GSAP ScrollTrigger for scroll-driven motion.
+
+Create reusable animation utilities and responsive configurations.
+
+Separate animations into two categories:
+
+### A. Scroll-linked parallax
+
+Use scroll progress to determine the current animation state.
+
+Use:
+
+- translateX
+- translateY
+- scale
+- opacity where appropriate
+- transform-origin
+- linear easing for scroll-linked movement
+
+Use scrubbed timelines where appropriate.
+
+Avoid time-based animation queues for parallax.
+
+Use modest scrub values, approximately 0.3–0.6 seconds as initial settings. Reduce or remove additional scrub smoothing when Lenis already provides sufficient interpolation.
+
+### B. Scroll-triggered reveals
+
+Use elegant entrance animations based on viewport visibility.
+
+Typical starting values:
+
+```text
+Opacity: 0 → 1
+Vertical translation: 24–32px → 0
+Duration: 0.7–1.0 seconds
+Easing: power3.out
+Stagger: 0.10–0.18 seconds
+```
+
+Use subtle masking only when it improves the design.
+
+Reveal animations should generally play once and remain visible.
+
+Do not repeatedly hide and reveal content when users scroll upward.
+
+Ensure fast scrolling cannot skip a trigger and leave content permanently invisible.
+
+If a user rapidly passes a section, immediately resolve its reveal animation to the correct visible state.
+
+Use GSAP context management, @gsap/react and gsap.matchMedia() for responsive animation initialization and cleanup.
+
+Use ScrollTrigger.refresh() after meaningful layout changes and critical image/font readiness, not continuously during scrolling.
+
+Avoid React state updates on every scroll frame.
+
+## 11. Layered 2.5D parallax system
+
+Construct each cinematic scene using independent depth layers.
+
+Suggested hierarchy:
+
+```text
+Z0  — Continuous background
+Z1  — Distant environmental artwork
+Z2  — Background trees and architecture
+Z3  — Ground planes and platforms
+Z4  — Primary scene artwork
+Z5  — Midground decorations
+Z6  — Foreground foliage and architecture
+Z7  — Hanging flowers and lamps
+Z8  — Silk and near-camera decorations
+Z10 — Readable typography and functional content
+```
+
+Adjust stacking contexts locally according to the actual screenshots.
+
+The parallax illusion must be created by moving nearer layers more than distant layers.
+
+Use a stable layout wrapper and an independently animated inner element.
+
+Do not animate the same transform property from multiple conflicting timelines.
+
+Reserve sufficient overscan for animated artwork so movement never exposes blank edges.
+
+Do not allow foreground decorations to cover important text, countdown numbers, venue details or interactive controls.
+
+All parallax distances below are initial desktop tuning values. Scale and clamp them according to the scene dimensions and device capabilities.
+
+---
+
+# SECTION 01 — A SACRED UNION
+
+## 12. Hero creative direction
+
+Reference: section-1.png
+
+Asset directory: public/assets/hero/
+
+This is the most cinematic section of the website.
+
+The visitor should feel as though they are entering a beautifully decorated South Indian temple wedding through an ornate golden entrance.
+
+Create a convincing sense of depth using the golden arch, hanging garlands, brass lamps, banana leaves, distant temple and sacred kalash arrangement.
+
+The hero should establish the emotional and visual quality of the entire experience.
+
+## 13. Hero asset inventory
+
+Use these exact filenames:
+
+```text
+arch.png
+bg-temple.png
+bottom-dec-left.png
+bottom-dec-right.png
+dec-bottom.png
+dec-center-line.png
+flower-left.png
+flower-right.png
+kalash-floor.png
+kalasham.png
+lamp-left.png
+lamp-right.png
+leaf-left.png
+leaf-right.png
+top-flower.png
+```
+
+## 14. Hero composition
+
+Recreate the reference composition:
+
+- Golden arch framing the top and sides.
+- Hanging white and red floral garlands.
+- Hanging brass lamps on both sides.
+- Centered golden ornament.
+- Introductory text: The Wedding Celebration.
+- Ornamental horizontal divider.
+- Large two-line calligraphy title: A Sacred Union.
+- Small decorative ornament beneath the title.
+- Distant temple centered in the lower scene.
+- Large banana leaves framing both sides.
+- Sacred kalash arrangement in the foreground.
+- Ground platform and lower corner decorations.
+
+Keep the center visually clear for typography.
+
+The kalash arrangement must remain the primary foreground focal point.
+
+The supplied kalasham.png contains combined decorative elements. Animate it as one composition rather than artificially separating its internal objects.
+
+## 15. Hero opening animation
+
+Create a graceful entrance sequence when the page first loads.
+
+Suggested sequence:
+
+1. Background becomes visible immediately.
+2. Golden architecture and floral framing appear.
+3. Top ornament softly reveals.
+4. The Wedding Celebration fades upward.
+5. Horizontal divider reveals from the center.
+6. A Sacred reveals.
+7. Union reveals.
+8. Lower ornament appears.
+9. The temple and foreground composition settle naturally.
+
+Use a restrained duration of approximately 1.2–1.8 seconds for the coordinated sequence.
+
+Do not create a long mandatory loading animation.
+
+Do not block scrolling until the opening animation completes.
+
+If the user scrolls immediately, resolve the entrance animation safely.
+
+## 16. Hero cinematic scroll animation
+
+Create a controlled temple camera push-in illusion.
+
+Suggested desktop motion values:
+
+| Asset | Initial motion specification |
+|---|---|
+| bg-temple.png | Y -30px, scale 1 → 1.15 |
+| kalash-floor.png | Y -45px |
+| kalasham.png | Y -80px, scale 1 → 1.15 |
+| leaf-left.png | Y -120px, X -30px |
+| leaf-right.png | Y -120px, X +30px |
+| arch.png | Y -100px |
+| flower-left.png | Y -140px |
+| flower-right.png | Y -140px |
+| lamp-left.png | Y -90px |
+| lamp-right.png | Y -90px |
+| bottom-dec-left.png | Y -130px |
+| bottom-dec-right.png | Y -130px |
+
+Use responsive depth multipliers.
+
+Ensure the kalash and ground plane maintain convincing visual contact. Reduce differential movement or group related layers if the composition appears to float unnaturally.
+
+The camera movement must feel cohesive, not like disconnected PNG images sliding independently.
+
+Suggested timeline:
+
+```text
+0–20%    Opening scene and title settlement
+0–100%   Architectural parallax
+15–85%   Temple camera push-in
+20–90%   Foreground banana leaf separation
+35–95%   Kalash foreground movement
+85–100%  Transition into the couple section
+```
+
+Use natural scroll-linked movement.
+
+Hero pinning is optional and may be used only if it materially improves the cinematic effect.
+
+If pinning is used:
+
+- Restrict it to a controlled hero sequence.
+- Avoid excessive artificial scroll distance.
+- Preserve natural document flow.
+- Ensure no blank space or sudden jump appears on release.
+- Disable pinning on devices where it causes instability.
+
+Do not pin the complete tall hero artwork in a way that hides its lower content.
+
+On mobile, prefer a naturally scrolling hero with reduced parallax.
+
+---
+
+# SECTION 02 — MEET OUR COUPLE
+
+## 17. Couple creative direction
+
+Reference: section-2.png
+
+Asset directory: public/assets/couple/
+
+Create an elegant royal portrait unveiling.
+
+The section should feel intimate and romantic while retaining the traditional architectural environment.
+
+## 18. Couple asset inventory
+
+```text
+bottom-left-sec.png
+bottom-sec.png
+canopy-foliage-right.png
+center-left-flower.png
+center-right-flower.png
+common-divider.png
+divider.png
+hanging-bell.png
+horizontal-dec-flower.png
+horizontal-dec.png
+temple-left.png
+temple-right.png
+thebride.png
+thegroom.png
+top-divider.png
+top-flower.png
+top-left-foliage-saree.png
+```
+
+## 19. Couple composition
+
+Preserve the screenshot arrangement:
+
+- Traditional maroon silk and foliage at the top-left.
+- Floral canopy and hanging brass bells at the top-right.
+- Centered lotus ornament.
+- THE BRIDE & GROOM label.
+- Decorative divider.
+- Meet Our Couple calligraphic heading.
+- Faded temple artwork on the left.
+- Faded traditional scenery on the right.
+- Central hanging gold ornament.
+- Bride portrait on the left.
+- Groom portrait on the right.
+- Decorative floral arrangements along the sides.
+- Family information below each portrait.
+- Large brass floral bowl and lamp arrangement at the bottom.
+- Maroon silk transition into the wedding schedule.
+
+Use the exact visible text from the supplied reference:
+
+The Bride
+
+Daughter of
+
+Mr. Srinivasan & Mrs. Meenakshi
+
+The Groom
+
+Son of
+
+Mr. Ramesh Kumar & Mrs. Lalitha
+
+Store this content in a configurable data object.
+
+Do not invent bride or groom names.
+
+## 20. Couple animations
+
+Reveal the introductory label and title first.
+
+Reveal the bride from the left and the groom from the right using subtle ornamental masking and opacity.
+
+Suggested values:
+
+```text
+Bride initial X: -40px
+Groom initial X: +40px
+Final X: 0px
+Opacity: 0 → 1
+Duration: 0.9 seconds
+Stagger: 0.15 seconds
+Easing: power3.out
+```
+
+The portrait artwork and ornamental frame are combined. Reveal each complete image together.
+
+Do not distort the portraits.
+
+After revealing, portraits should settle into their original positions.
+
+Use subtle parallax for environmental elements:
+
+```text
+Distant temple scenery: 15–30px
+Hanging bells: 10–20px
+Side flowers: 35–50px
+Foreground silk and lower artwork: 35–60px
+```
+
+Use gentle motion for the central hanging ornament.
+
+Reveal family details after the portraits.
+
+Do not introduce continuous floating, exaggerated rotations or face animation.
+
+Do not pin this section.
+
+---
+
+# SECTION 03 — WEDDING SCHEDULE
+
+## 21. Schedule creative direction
+
+Reference: section-3.png
+
+Asset directory: public/assets/wedding-schedule/
+
+Create a ceremonial storytelling sequence presenting the three traditional wedding events.
+
+The schedule must remain highly readable.
+
+## 22. Schedule asset inventory
+
+```text
+bg-temple.png
+bottom-flower-left.png
+bottom-flower-right.png
+bottom-lamp.png
+bottom-wall.png
+common-divider.png
+divider.png
+flower.png
+frame-divider.png
+frame.png
+hanging-lamp.png
+kalyanam.png
+lunch.png
+muhurtham.png
+pillar-left.png
+pillar-right.png
+text-line.png
+top-flower.png
+tree-left.png
+tree-right.png
+```
+
+## 23. Schedule composition
+
+Recreate:
+
+- Golden architectural pillars.
+- Floral canopy.
+- Hanging lamps.
+- Centered lotus ornament.
+- THE BIG DAY label.
+- Ornamental divider.
+- Wedding Schedule heading.
+- Introductory description.
+- Three ornamental ceremony cards.
+- Elevated central ceremony card.
+- Faded palm trees and temple background.
+- Brass lamp and floral foreground arrangement.
+- Lower stone platform.
+- Decorative corner flowers.
+
+Use the following description:
+
+Join us as we celebrate this special journey with traditional rituals, cherished customs, and joyful moments.
+
+The ceremony information visible in the reference is:
+
+### Muhurtham
+
+Thursday, 26 February 2026
+
+6:30 AM – 8:00 AM
+
+### Kalyana Mahotsavam
+
+Thursday, 26 February 2026
+
+8:00 AM – 10:00 AM
+
+### Reception & Lunch
+
+Thursday, 26 February 2026
+
+12:00 PM onwards
+
+These are reference-design values, not a confirmed upcoming wedding date.
+
+Store all dates and times in the central wedding configuration.
+
+Do not invent a replacement date.
+
+## 24. Schedule animations
+
+Reveal the heading and description first.
+
+Reveal the ceremony cards in chronological order:
+
+1. Muhurtham.
+2. Kalyana Mahotsavam.
+3. Reception & Lunch.
+
+Use:
+
+```text
+Initial Y: 24–32px
+Final Y: 0px
+Opacity: 0 → 1
+Duration: 0.8–0.9 seconds
+Stagger: 0.12–0.18 seconds
+Easing: power3.out
+```
+
+Preserve the elevated center card on desktop and tablet.
+
+The ceremony illustrations can reveal slightly before their corresponding text, but the entire card must settle into a stable readable composition.
+
+Use gentle background temple and palm-tree parallax of approximately 15–25px.
+
+Use moderate foreground parallax of approximately 25–45px for the lamp and floral artwork.
+
+Do not simulate animated fire.
+
+Do not rotate or bounce the cards.
+
+Do not pin this section.
+
+On mobile, prioritize readable ceremony names, dates and timings. Preserve the three-card arrangement where practical; otherwise use an elegant responsive reflow.
+
+---
+
+# SECTION 04 — GALLERY
+
+## 25. Gallery creative direction
+
+Reference: section-4.png
+
+Asset directory: public/assets/gallery/
+
+This section must use elegant reveal-on-scroll animations only.
+
+Do not implement floating 3D photo frames.
+
+Do not implement continuous gallery parallax.
+
+Do not implement a carousel, horizontal scrolling gallery or pinned gallery sequence.
+
+## 26. Gallery asset inventory
+
+```text
+bottom-divider.png
+bottom-flower.png
+bottom-right-temple.png
+common-divider.png
+gallery-1.png
+gallery-2.png
+gallery-3.png
+gallery-4.png
+gallery-5.png
+gallery-6.png
+saree-bottom.png
+top-flower.png
+top-left-leaf.png
+top-left-sareee.png
+top-right-leaf.png
+```
+
+Important: top-left-sareee.png contains three consecutive e characters at the end of sareee. Preserve the actual filename.
+
+## 27. Gallery composition
+
+Recreate the original asymmetric ornamental photo arrangement.
+
+The reference contains:
+
+- Large central couple portrait.
+- Left upper walking-couple portrait.
+- Right upper hanging-bell photograph.
+- Left lower brass lamp photograph.
+- Right lower wedding venue photograph.
+- Center lower floral bowl photograph.
+
+Inspect gallery-1.png through gallery-6.png to identify their actual visual contents.
+
+Do not assume that filename numbering corresponds to spatial placement.
+
+Preserve the exact visual arrangement from the screenshot.
+
+Use responsive CSS Grid or a dedicated aspect-ratio-based composition with independently positioned images.
+
+Keep the central portrait larger than the surrounding photographs.
+
+Do not normalize all images into equal rectangular cards.
+
+Maintain original ornamental frames and image proportions.
+
+Use the following text:
+
+THE MEMORIES
+
+Gallery
+
+A collection of our precious moments leading to the big day.
+
+## 28. Gallery animations
+
+Use simple scroll-triggered reveals.
+
+Suggested reveal order:
+
+1. Heading and description.
+2. Large central portrait.
+3. Upper-left and upper-right photographs.
+4. Lower-left and lower-right photographs.
+5. Central floral bowl photograph.
+6. Bottom ornamental divider.
+
+Animation settings:
+
+```text
+Opacity: 0 → 1
+Y: 24px → 0px
+Duration: 0.8 seconds
+Stagger: 0.12 seconds
+Easing: power3.out
+```
+
+A subtle bottom-to-top mask is optional.
+
+Once revealed, all gallery photographs must remain stationary.
+
+No 3D rotation.
+
+No camera zoom.
+
+No continuous floating.
+
+No scroll-linked movement of the photo frames.
+
+The approved silk transition at the bottom may have subtle independent movement, but the gallery itself must remain reveal-only.
+
+---
+
+# SECTION 05 — COUNTDOWN & VENUE
+
+## 29. Countdown creative direction
+
+Reference: section-5.png
+
+Asset directory: public/assets/countdown/
+
+This section must focus on elegance, readability and functionality.
+
+Use simple reveal-on-scroll animations.
+
+Do not introduce dramatic parallax, zooming or pinning.
+
+## 30. Countdown asset inventory
+
+```text
+address-frame.png
+bottom-left-floral-2.png
+bottom-left-floral.png
+bottom-right-floral.png
+bottom-right-saree.png
+direction-bg.png
+frame.png
+right-center-leaf.png
+text-divider.png
+top-flower.png
+top-left-floral.png
+top-right-floral.png
+```
+
+## 31. Countdown composition
+
+Preserve:
+
+- Floral garlands in the top corners.
+- Centered lotus ornament.
+- Countdown calligraphic heading.
+- TO OUR WEDDING label.
+- Ornamental divider.
+- Four gold ornamental countdown frames.
+- Where We Celebrate heading.
+- Large ornamental venue frame.
+- Location icon.
+- Venue name and address.
+- Maroon and gold Get Directions button.
+- Lower floral arrangements.
+- Silk transition into the closing section.
+
+Reuse frame.png for the four countdown counters.
+
+Display:
+
+- Days
+- Hours
+- Minutes
+- Seconds
+
+Use real HTML text for countdown values.
+
+Use tabular numerals where supported to prevent layout shifts.
+
+Do not animate the counter through rolling numbers, continuous flips or unnecessary transitions.
+
+## 32. Countdown functionality
+
+Implement a real countdown using the Asia/Kolkata time zone, Indian Standard Time, UTC+05:30.
+
+Create a central wedding configuration.
+
+The actual wedding date has not been confirmed.
+
+Use a nullable or explicitly unconfigured target date.
+
+Example:
+
+```ts
+export const weddingConfig = {
+  timeZone: "Asia/Kolkata",
+  weddingDateTime: null as string | null,
+};
+```
+
+When a confirmed date is provided, store it using an explicit ISO 8601 offset.
+
+Calculate the countdown from the target timestamp and Date.now().
+
+Do not decrement a local counter blindly.
+
+Update once per second.
+
+Clean up the timer when the component unmounts.
+
+Avoid server-client hydration mismatches.
+
+If the target date is missing, display a neutral placeholder without inventing a live countdown.
+
+If the target date has passed, display a graceful wedding-day or celebration message instead of negative numbers.
+
+Keep countdown state isolated inside the countdown component so it does not rerender the entire website.
+
+## 33. Venue functionality
+
+Use the venue information shown in the reference:
+
+Sapthapadi Palace
+
+West of Chord Road, Rajajinagar, Bangalore, Karnataka.
+
+Button text:
+
+Get Directions
+
+Use direction-bg.png as the decorative button background if its visual contents permit.
+
+Implement the button as a semantic anchor element.
+
+Store the Google Maps destination URL in the wedding configuration.
+
+Until the exact venue map link is confirmed, use a clearly identifiable Google Maps search URL based on the supplied venue name and address.
+
+Do not invent exact coordinates.
+
+Open external directions safely.
+
+Ensure the button supports keyboard focus, touch interaction and accessible labeling.
+
+Use only a subtle hover or press effect.
+
+## 34. Countdown and venue reveal sequence
+
+Reveal:
+
+1. Countdown heading and ornaments.
+2. Four countdown frames with a short stagger.
+3. Where We Celebrate heading.
+4. Venue frame and address.
+5. Get Directions button.
+
+Use opacity and gentle vertical translation.
+
+Keep all content stable after revealing.
+
+No camera zoom.
+
+No continuous card movement.
+
+No 3D effects.
+
+No pinning.
+
+---
+
+# SECTION 06 — YOUR PRESENCE MATTERS TO US
+
+## 35. Closing creative direction
+
+Reference: section-6.png
+
+Asset directory: public/assets/closing/
+
+The final scene must feel peaceful, emotional and visually complete.
+
+Use natural smooth scrolling with minimal environmental parallax.
+
+Do not create another dramatic cinematic camera sequence.
+
+## 36. Closing asset inventory
+
+```text
+bottom-elephant-temple.png
+center-left-tree.png
+center-right-tree.png
+text-divider.png
+top-flower.png
+top-left-saree.png
+top-right-floral.png
+with-love.png
+```
+
+## 37. Closing composition
+
+Preserve:
+
+- Maroon silk at the upper-left.
+- Pink floral branches at the upper-right.
+- Centered lotus ornament.
+- YOUR PRESENCE label.
+- Matters to Us calligraphic heading.
+- Decorative horizontal divider.
+- Centered thank-you message.
+- Second ornamental divider.
+- With Love signature.
+- Faded palm and foliage illustrations.
+- Two decorated elephants.
+- Central South Indian temple.
+- Brass lamps and floral bowl.
+- Lotus flowers.
+- Reflective pond artwork.
+
+Use the exact message:
+
+Thank you for being a part of our special day. Your love, blessings, and presence will make our celebration truly memorable.
+
+With Love
+
+Inspect with-love.png before implementation. If the asset contains the signature text or heart ornament, avoid duplicating its visual content.
+
+## 38. Closing animations
+
+Use a gentle heading and text reveal.
+
+Suggested environmental movement:
+
+```text
+Left background tree: maximum 15px
+Right background tree: maximum 15px
+Top floral decoration: maximum 10–15px
+Combined closing artwork: maximum 20px
+```
+
+The bottom-elephant-temple.png asset contains the combined temple, elephants, flowers, pond and reflections.
+
+Animate this artwork as one unified layer.
+
+Do not attempt to animate the elephants, water reflections or lotus flowers independently unless separate original assets are supplied later.
+
+Do not use water shaders, reflection distortion, simulated waves or WebGL.
+
+Do not pin the closing section.
+
+Do not introduce a camera zoom.
+
+Ensure the pond artwork extends naturally to the end of the page without exposing a blank background during parallax.
+
+End the experience with the original closing artwork.
+
+Do not add an unrelated footer.
+
+---
+
+# 39. Section transition system
+
+The entire website must feel like one continuous illustrated environment.
+
+Use the supplied silk, foliage and floral assets to create visual continuity between sections.
+
+Approved transition direction:
+
+- Hero to Couple: foreground framing transitions naturally into silk and floral decoration.
+- Couple to Schedule: lower maroon silk and brass floral composition lead into the ceremonial architecture.
+- Schedule to Gallery: stone platform and floral framing transition into the memory section.
+- Gallery to Countdown: maroon silk forms the visual boundary.
+- Countdown to Closing: silk and flowers lead into the final thank-you scene.
+
+Use subtle overlapping decorative layers where necessary.
+
+Avoid visible rectangular section boundaries.
+
+Do not introduce black screens, white flashes, artificial page transitions or abrupt background color changes.
+
+Do not create excessive empty space between sections.
+
+Do not use mandatory scroll pauses.
+
+Do not apply expensive full-screen blur or complex masking effects continuously during scrolling.
+
+# 40. Responsive layout architecture
+
+Support desktop, tablet and mobile with independently considered compositions.
+
+The supplied screenshots are portrait-oriented.
+
+Do not stretch these portrait compositions horizontally to fill desktop screens.
+
+Recompose the individual assets responsively.
+
+## Desktop — 1024px and above
+
+Create a full-width immersive cinematic website.
+
+Use the complete viewport width for environmental artwork.
+
+Keep primary content inside an appropriately sized centered content region.
+
+Allow architecture, flowers, trees, silk and decorative assets to extend toward the viewport edges.
+
+Maintain generous cinematic negative space.
+
+Use full-strength parallax where performance permits.
+
+Desktop must not look like a narrow mobile invitation placed inside a wide browser.
+
+Do not simply scale a portrait section to 1920px width, creating unnecessarily tall scenes.
+
+## Tablet — 768px to 1023px
+
+Maintain a balanced composition between desktop and mobile.
+
+Preserve the original visual hierarchy.
+
+Reduce parallax strength to approximately 75% of desktop values.
+
+Keep portraits and ceremony cards side by side where readable.
+
+Use input capability detection to distinguish touch interaction from mouse-wheel interaction.
+
+## Mobile — below 768px
+
+Maintain the closest visual relationship to the supplied portrait screenshots.
+
+Preserve the traditional framing, centered typography and original storytelling.
+
+Reduce parallax strength to approximately 50–60% of desktop values.
+
+Use native touch scrolling.
+
+Prefer no pinning.
+
+Ensure headings remain readable and do not overflow.
+
+Keep the bride and groom side by side where sufficient space exists.
+
+Allow ceremony cards to reflow if necessary.
+
+Preserve the gallery arrangement without making photographs unrecognizably small.
+
+Keep countdown counters readable, using a responsive four-column or two-by-two arrangement as necessary.
+
+Ensure Get Directions remains easily tappable.
+
+Use appropriate touch target sizes.
+
+Support mobile browser safe areas.
+
+Avoid unstable viewport-height behavior caused by mobile browser address bars.
+
+Use svh or dvh appropriately.
+
+## Responsive testing widths
+
+Test at minimum:
+
+```text
+320px
+360px
+375px
+390px
+430px
+768px
+820px
+1024px
+1280px
+1440px
+1920px
+2560px
+```
+
+Also test tablet landscape and mobile orientation changes.
+
+No horizontal scrolling is permitted.
+
+Do not hide layout problems merely by applying overflow-x: hidden globally.
+
+Identify and correct the underlying overflow.
+
+# 41. Responsive animation configuration
+
+Create a central animation configuration.
+
+Suggested starting values:
+
+```ts
+export const animationConfig = {
+  desktop: {
+    parallaxMultiplier: 1,
+    heroZoom: 1.15,
+  },
+  tablet: {
+    parallaxMultiplier: 0.75,
+    heroZoom: 1.1,
+  },
+  mobile: {
+    parallaxMultiplier: 0.55,
+    heroZoom: 1.06,
+  },
+  reveal: {
+    duration: 0.8,
+    distance: 24,
+    stagger: 0.12,
+    ease: "power3.out",
+  },
+};
+```
+
+These are tuning defaults, not rigid requirements.
+
+Use responsive measurements and clamp movement according to available scene space.
+
+Reduce animation intensity further on low-powered devices if necessary.
+
+Use gsap.matchMedia() to rebuild and clean up responsive timelines safely.
+
+Do not duplicate animation logic unnecessarily.
+
+# 42. Asset optimization
+
+The original assets are approximately 70 MB in total. Do not deliver the entire original asset payload immediately to every visitor.
+
+Preserve all original PNG files.
+
+Create optimized production derivatives where appropriate.
+
+Use WebP or AVIF with transparency support when beneficial.
+
+Maintain:
+
+- Transparent edges.
+- Fine ornamental details.
+- Original colors.
+- Image sharpness.
+- Natural alpha blending.
+- Original aspect ratios.
+
+Generate appropriate responsive image sizes.
+
+Use Next.js Image optimization where suitable.
+
+Use native image elements only when justified by a specific compositing or rendering requirement.
+
+Specify image dimensions or stable aspect-ratio containers to prevent layout shifts.
+
+Preload only genuinely critical hero assets.
+
+Do not preload all 87 images.
+
+Load upcoming scenes early enough to prevent visible blank areas during fast scrolling.
+
+Use appropriate lazy-loading and near-viewport prefetch strategies.
+
+Avoid decoding large offscreen images unnecessarily.
+
+Pay special attention to:
+
+- hero/arch.png
+- hero/bg-temple.png
+- hero/kalash-floor.png
+- hero/kalasham.png
+- couple/bottom-sec.png
+- closing/bottom-elephant-temple.png
+
+Inspect transparent padding and decoded image dimensions.
+
+Optimize oversized transparent canvases where possible while retaining placement metadata.
+
+Do not upscale images unnecessarily.
+
+Do not reduce visual quality aggressively merely to achieve smaller file sizes.
+
+# 43. Performance engineering
+
+Target a consistent 60 FPS experience on capable devices.
+
+Prioritize actual frame stability and responsiveness over decorative animation complexity.
+
+Use transform and opacity animations wherever possible.
+
+Avoid animating:
+
+- Width and height.
+- Top and left during scroll.
+- Large box shadows.
+- Expensive CSS filters.
+- Full-screen blur.
+- Complex continuously changing clip paths.
+- Layout-dependent properties on every animation frame.
+
+Use will-change selectively and only for elements that benefit from compositing.
+
+Do not promote every PNG to a permanent GPU layer.
+
+Large transparent textures can consume significant GPU memory.
+
+Use a limited number of active animation layers.
+
+Avoid unnecessary React rerenders.
+
+Keep scroll-linked calculations inside the animation engine.
+
+Avoid repeated DOM reads and writes that cause forced synchronous layout.
+
+Do not run expensive calculations inside scroll event handlers.
+
+Suspend or avoid unnecessary offscreen animation work.
+
+Use a single coordinated scroll animation architecture.
+
+Target Core Web Vitals under representative mobile conditions:
+
+```text
+LCP: 2.5 seconds or better
+CLS: 0.1 or lower
+INP: 200ms or better
+```
+
+Treat these as measurable performance goals, not guaranteed results.
+
+Test actual rendering performance using browser profiling tools.
+
+If performance targets are not met, identify the cause and optimize before adding further animation complexity.
+
+# 44. Fast-scroll behavior
+
+Fast scrolling must be explicitly engineered and tested.
+
+When the user scrolls rapidly:
+
+- Parallax layers must resolve to their correct scroll-linked positions.
+- Reveal animations must not accumulate in a queue.
+- Already-passed content must not remain invisible.
+- Assets must not flicker.
+- Sections must not disappear.
+- Blank gaps must not appear.
+- Scroll direction changes must remain stable.
+- Pinning must not cause sudden jumps.
+- The browser must remain responsive.
+
+Use appropriate ScrollTrigger configuration, timeline progress handling, animation overwrite behavior and fast-scroll completion logic.
+
+Do not blindly apply the same ScrollTrigger options to every animation.
+
+Avoid excessive scrub delay combined with Lenis smoothing.
+
+Do not use long stagger sequences that cannot keep up with user interaction.
+
+The website should feel smooth like butter while remaining directly responsive to user input.
+
+# 45. Accessibility and reduced motion
+
+Support prefers-reduced-motion.
+
+When reduced motion is enabled:
+
+- Disable Lenis smoothing where appropriate.
+- Disable cinematic parallax.
+- Disable pinning.
+- Remove unnecessary entrance movement.
+- Keep all content visible.
+- Preserve the complete visual design.
+
+Use semantic headings and meaningful document structure.
+
+Use one primary H1 and appropriate H2 headings for subsequent sections.
+
+Decorative assets must use empty alternative text and be hidden from assistive technologies where appropriate.
+
+Meaningful portraits and gallery photographs must have suitable descriptive alternative text.
+
+Maintain readable text contrast.
+
+Ensure all functional elements are keyboard accessible.
+
+Do not announce countdown updates to screen readers every second.
+
+Do not hide essential content behind animation initialization.
+
+If JavaScript or the animation engine fails, the invitation must remain readable and usable.
+
+# 46. Background music
+
+Do not implement background music.
+
+Do not add audio playback, autoplay, mute buttons or audio-related dependencies.
+
+The experience must rely entirely on visual storytelling and scroll motion.
+
+# 47. Project architecture
+
+Use a modular and maintainable project structure similar to:
+
+```text
+wedding-invitation/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── globals.css
+├── components/
+│   ├── sections/
+│   │   ├── Hero.tsx
+│   │   ├── Couple.tsx
+│   │   ├── WeddingSchedule.tsx
+│   │   ├── Gallery.tsx
+│   │   ├── CountdownVenue.tsx
+│   │   └── Closing.tsx
+│   ├── animation/
+│   │   ├── SmoothScrollProvider.tsx
+│   │   ├── ParallaxLayer.tsx
+│   │   └── ScrollReveal.tsx
+│   └── ui/
+│       ├── DecorativeImage.tsx
+│       ├── SectionHeading.tsx
+│       ├── OrnamentDivider.tsx
+│       └── CountdownTimer.tsx
+├── hooks/
+│   ├── useParallax.ts
+│   └── useScrollReveal.ts
+├── lib/
+│   ├── gsap.ts
+│   ├── animation-config.ts
+│   ├── asset-manifest.ts
+│   └── wedding-config.ts
+├── public/
+│   └── assets/
+│       ├── hero/
+│       ├── couple/
+│       ├── wedding-schedule/
+│       ├── gallery/
+│       ├── countdown/
+│       └── closing/
+├── scripts/
+│   └── optimize-assets.mjs
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+Adjust the structure if necessary for the selected compatible Next.js and Tailwind versions.
+
+Keep the root page primarily server-rendered where practical.
+
+Use client components only where interaction, animation or countdown functionality requires them.
+
+Do not make the entire application a client component unnecessarily.
+
+Avoid placing all six sections and all animation logic inside one large file.
+
+# 48. Central wedding configuration
+
+Keep editable wedding content in one typed configuration file.
+
+Include:
+
+- Wedding date and time.
+- Time zone.
+- Bride details.
+- Groom details.
+- Family details.
+- Ceremony names.
+- Ceremony dates.
+- Ceremony timings.
+- Venue name.
+- Venue address.
+- Directions URL.
+- Closing message.
+
+Use the supplied reference content as initial design data.
+
+Do not invent personal names or a new wedding date.
+
+Keep unconfirmed values explicitly configurable.
+
+Updating wedding information must not require editing animation components.
+
+# 49. Development workflow
+
+Implement the project in the following order.
+
+### Phase 1 — Foundation
+
+- Inspect supplied files.
+- Verify all 87 asset paths.
+- Create the Next.js project.
+- Install compatible dependencies.
+- Configure TypeScript and Tailwind.
+- Configure fonts and design tokens.
+- Create the central wedding configuration.
+- Implement the global smooth scrolling provider.
+- Create reusable animation components.
+- Establish responsive layout conventions.
+
+### Phase 2 — Static visual reconstruction
+
+Recreate all six sections using the supplied artwork before introducing complex animations.
+
+Verify visual fidelity against the screenshots.
+
+Ensure desktop, tablet and mobile layouts are complete.
+
+Do not use animation to conceal inaccurate positioning.
+
+### Phase 3 — Cinematic animation
+
+Implement the approved animation direction section by section:
+
+1. Hero temple camera push-in.
+2. Couple royal portrait unveiling.
+3. Schedule sequential ceremony reveals.
+4. Gallery reveal-on-scroll only.
+5. Countdown and venue reveal-on-scroll only.
+6. Closing natural scrolling with minimal parallax.
+
+### Phase 4 — Transitions and functionality
+
+- Refine silk and floral transitions.
+- Implement the real countdown.
+- Implement the directions link.
+- Verify reduced-motion behavior.
+- Refine responsive animation settings.
+
+### Phase 5 — Performance and quality assurance
+
+- Optimize image delivery.
+- Verify font loading.
+- Test rapid scrolling.
+- Test mobile touch interaction.
+- Test browser resizing.
+- Test orientation changes.
+- Check layout stability.
+- Profile animation performance.
+- Resolve all runtime and TypeScript errors.
+- Verify production build.
+
+Do not stop after creating a visual mockup.
+
+Produce a functional, runnable project.
+
+# 50. Acceptance criteria
+
+The final website must satisfy all of the following:
+
+## Visual fidelity
+
+- All six scenes match the supplied screenshots as closely as practical.
+- Original assets are preserved.
+- No missing or broken images.
+- No invented decorative illustrations.
+- Correct typography.
+- Correct visual hierarchy.
+- Correct portrait placement.
+- Correct gallery arrangement.
+- Seamless background continuity.
+- Full-width cinematic desktop composition.
+- Readable mobile composition.
+
+## Animation
+
+- Hero has convincing layered temple parallax.
+- Couple portraits reveal elegantly.
+- Schedule cards reveal sequentially.
+- Gallery frames reveal and remain stationary.
+- Countdown and venue use simple reveals.
+- Closing has minimal environmental parallax.
+- Silk transitions are graceful.
+- No unnecessary floating objects.
+- No excessive pinning.
+- No animation queues.
+
+## Performance
+
+- Smooth slow scrolling.
+- Smooth extremely fast scrolling.
+- Smooth reverse scrolling.
+- No visible blank gaps.
+- No flickering.
+- No sudden layout jumps.
+- No horizontal overflow.
+- No unnecessary React rerenders.
+- Optimized image delivery.
+- No duplicate animation loops.
+
+## Functionality
+
+- Countdown supports a configurable IST target date.
+- Countdown never displays negative values.
+- Directions link works.
+- All text remains readable.
+- Reduced-motion mode works.
+- Keyboard navigation works.
+- No background music.
+
+## Engineering
+
+- No TypeScript errors.
+- No hydration errors.
+- No browser console errors.
+- No broken asset paths.
+- No memory leaks caused by animation initialization.
+- Successful production build.
+- Maintainable modular code.
+- Documented configuration and setup.
+
+# 51. Required final deliverables
+
+Provide:
+
+1. Complete runnable Next.js project.
+2. All required TypeScript and React components.
+3. Tailwind CSS styling and global design tokens.
+4. Original asset integration.
+5. Responsive desktop, tablet and mobile layouts.
+6. GSAP and ScrollTrigger animation implementation.
+7. Lenis smooth scrolling integration.
+8. Configurable wedding countdown.
+9. Functional venue directions link.
+10. Asset optimization strategy and scripts where appropriate.
+11. README with installation and execution instructions.
+12. Documentation explaining how to adjust each section's animation.
+13. A final validation report identifying tested features, unresolved limitations and measured performance where available.
+
+The project should support standard commands:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run start
+```
+
+Do not provide pseudocode in place of working implementation.
+
+Do not leave essential sections as TODO placeholders.
+
+Do not claim browser testing, performance measurements or successful builds unless they have actually been performed.
+
+If the development environment cannot run Next.js, provide the complete Next.js source project and explicitly explain the environment limitation. Do not silently switch frameworks.
+
+# 52. Final creative instruction
+
+The final website must feel like a premium South Indian cinematic wedding invitation brought to life through scroll.
+
+It should feel sacred, royal, romantic, immersive, graceful and emotionally engaging.
+
+The animation must enhance the original artwork rather than compete with it.
+
+The visitor should experience:
+
+- A grand temple entrance.
+- An elegant introduction to the couple.
+- A graceful presentation of sacred wedding ceremonies.
+- A beautiful collection of memories.
+- Clear wedding countdown and venue information.
+- A peaceful emotional closing beside the temple pond.
+
+The highest priorities are:
+
+1. Original design fidelity.
+2. Buttery-smooth scrolling.
+3. Cinematic depth.
+4. Responsive composition.
+5. Readability.
+6. Rendering performance.
+7. Maintainable production-quality code.
+
+Begin by inspecting the supplied assets and screenshots. Establish the project architecture and implement the complete experience according to this specification.
+
+Do not redesign the website. Do not replace the supplied artwork. Do not introduce unapproved animation concepts.
+
+Build the actual website.

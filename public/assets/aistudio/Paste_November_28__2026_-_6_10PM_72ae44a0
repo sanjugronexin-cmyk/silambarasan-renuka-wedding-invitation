@@ -1,0 +1,1086 @@
+# CRITICAL TECHNICAL ARCHITECTURE OVERRIDE — MIGRATE FROM GSAP TO MOTION FOR REACT
+
+The project owner has decided to replace GSAP and ScrollTrigger with Motion for React (formerly Framer Motion).
+
+Three consecutive GSAP implementation and diagnosis attempts have failed to produce a confirmed working cinematic animation experience in the actual website preview.
+
+We are changing the animation engine, NOT the creative direction, visual design, or approved animation requirements.
+
+This instruction overrides all previous GSAP-specific technical implementation requirements in the Master Development Specification and Approved Animation Blueprint V2.
+
+All non-GSAP creative, visual, responsive, performance and functional requirements remain unchanged.
+
+Implement Phase 5.1.3 — Motion for React Migration and Hero Cinematic Animation.
+
+## 1. Updated technology stack
+
+Retain:
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Existing asset manifest.
+- Existing wedding configuration.
+- Existing optimized WebP assets.
+- Existing mobile-first responsive architecture.
+
+New primary animation engine:
+
+Motion for React.
+
+Install the official motion package:
+
+npm install motion
+
+Use the modern React import path:
+
+import { motion, useScroll, useTransform, useSpring, useMotionValue, useReducedMotion, useInView } from "motion/react";
+
+Import only the APIs actually required.
+
+Do not install both motion and framer-motion as duplicate animation libraries.
+
+Do not introduce another animation engine.
+
+## 2. Replace the previous animation architecture
+
+The following technologies must no longer drive the website animations:
+
+- GSAP.
+- ScrollTrigger.
+- @gsap/react.
+- GSAP timelines.
+- GSAP matchMedia.
+- GSAP ticker.
+- GSAP context.
+- GSAP-specific animation hooks.
+
+Audit all existing references before removing dependencies.
+
+Migrate or replace the existing animation infrastructure.
+
+Once no active imports or dependencies remain, uninstall:
+
+npm uninstall gsap @gsap/react
+
+Do not leave conflicting GSAP animations active alongside Motion.
+
+Do not remove unrelated reusable UI components.
+
+## 3. Lenis policy
+
+Temporarily disable Lenis during the Motion migration.
+
+First establish that Motion animations work correctly using ordinary native document scrolling.
+
+Remove any GSAP ticker dependencies from SmoothScrollProvider.
+
+Do not introduce custom requestAnimationFrame loops for scroll tracking.
+
+Mobile must retain native touch scrolling.
+
+Desktop must initially use native scrolling as well.
+
+Lenis may be reconsidered during a later performance and polish phase, only after the Motion implementation is verified.
+
+## 4. Preserve the entire static website
+
+All six sections are already implemented.
+
+Preserve:
+
+01 — Hero: A Sacred Union.
+
+02 — Meet Our Couple.
+
+03 — Wedding Schedule.
+
+04 — Gallery.
+
+05 — Countdown and Venue.
+
+06 — Closing.
+
+Do not rebuild the static compositions.
+
+Do not change:
+
+- Existing section dimensions.
+- Artwork positioning.
+- Typography.
+- Colors.
+- Image proportions.
+- Responsive layout.
+- Original artwork.
+- Optimized artwork.
+- Existing section order.
+- Wedding date.
+- Countdown functionality.
+- Google Maps directions.
+
+Preserve all 87 original PNG assets and all 87 optimized WebP derivatives.
+
+## 5. Permanent creative references
+
+Continue using:
+
+https://rammandir.framer.website/
+
+https://www.sbs.com.au/theboat/
+
+https://lusion.co/
+
+The Ram Mandir website remains the primary creative inspiration for cinematic scroll-driven depth and environmental storytelling.
+
+The animation engine has changed, but the intended visual experience has not.
+
+Do not reduce the project to a generic fade-in website.
+
+The objective remains a premium cinematic South Indian wedding invitation.
+
+## 6. Mandatory hydration verification
+
+The previous GSAP diagnosis did not conclusively establish whether React hydration was working in the actual preview.
+
+Motion for React also requires functioning client-side React execution.
+
+Before implementing the complete animation system, verify:
+
+- Client components mount correctly.
+- React useEffect executes.
+- Browser-side JavaScript executes.
+- Motion components hydrate correctly.
+- The actual animated DOM elements exist.
+- No client-side initialization errors occur.
+
+Investigate the previously reported Next.js cross-origin HMR warnings if relevant.
+
+Do not assume an HMR WebSocket warning necessarily blocks React hydration.
+
+Inspect actual JavaScript chunk loading and browser runtime errors if browser tooling is available.
+
+Do not change Next.js configuration blindly.
+
+Do not disable security protections globally to resolve preview issues.
+
+## 7. Minimal Motion runtime smoke test
+
+Implement a temporary development-only smoke test using the actual Hero heading.
+
+Use a simple Motion component equivalent to:
+
+<motion.div
+  initial={{ opacity: 0.15, y: 60 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 1.5, ease: "easeOut" }}
+>
+  Existing Hero Heading
+</motion.div>
+
+The heading must visibly fade in and move upward when the page refreshes.
+
+Do not use GSAP.
+
+Do not use Lenis.
+
+Do not use ScrollTrigger.
+
+Do not use complex animation abstractions for this initial test.
+
+Ensure the original heading remains semantic and accessible.
+
+Respect genuine reduced-motion preferences.
+
+Provide a development-only replay control.
+
+If the heading animation does not work, investigate client hydration and JavaScript execution before proceeding.
+
+## 8. Minimal Motion scroll smoke test
+
+After establishing basic Motion animation execution, implement a scroll-linked test using the actual Hero background temple.
+
+Use the Motion architecture:
+
+const heroRef = useRef<HTMLDivElement>(null);
+
+const { scrollYProgress } = useScroll({
+  target: heroRef,
+  offset: ["start start", "end 25%"]
+});
+
+const templeScale = useTransform(
+  scrollYProgress,
+  [0, 1],
+  [1, 1.25]
+);
+
+const templeY = useTransform(
+  scrollYProgress,
+  [0, 1],
+  [0, 80]
+);
+
+Apply these MotionValues to a dedicated inner artwork wrapper:
+
+<motion.div
+  style={{
+    scale: templeScale,
+    y: templeY
+  }}
+>
+  Existing Temple Artwork
+</motion.div>
+
+This is a temporary diagnostic example.
+
+Adapt the actual element types and scroll offsets to the existing implementation.
+
+Verify the actual scroll container.
+
+If the page uses an internal scrollable container, provide the appropriate container ref to useScroll.
+
+Do not assume the window is the scrolling element without inspecting the layout.
+
+The temple must visibly move and scale during scrolling.
+
+## 9. Development verification gate
+
+Establish these stages:
+
+Stage A — React hydration.
+
+Stage B — Motion opening animation.
+
+Stage C — Motion scroll-linked animation.
+
+Stage D — Complete Hero cinematic animation.
+
+If browser testing is available, verify each stage directly.
+
+If browser testing is unavailable, provide the project owner with a development-only diagnostic panel that allows Stages A, B and C to be verified in the preview.
+
+Do not claim runtime verification based on TypeScript, SSR or production build results.
+
+Do not block implementation unnecessarily when the source architecture is valid, but clearly distinguish implemented functionality from browser-verified functionality.
+
+## 10. New reusable Motion architecture
+
+Audit and migrate the existing files:
+
+- components/animation/SmoothScrollProvider.tsx
+- components/animation/ParallaxLayer.tsx
+- components/animation/ScrollReveal.tsx
+- hooks/useParallax.ts
+- hooks/useScrollReveal.ts
+- hooks/useHeroAnimation.ts
+- components/sections/HeroMotion.tsx
+- lib/animation-config.ts
+- lib/gsap.ts
+
+Create or replace reusable Motion-based components as appropriate.
+
+Suggested architecture:
+
+components/animation/MotionProvider.tsx
+
+components/animation/MotionParallaxLayer.tsx
+
+components/animation/MotionReveal.tsx
+
+components/animation/MotionRevealGroup.tsx
+
+components/sections/HeroMotion.tsx
+
+hooks/useSectionScrollProgress.ts
+
+lib/animation-config.ts
+
+These filenames are suggestions, not mandatory requirements.
+
+Prefer a clean and maintainable implementation over unnecessary abstraction.
+
+Remove obsolete GSAP-specific files only after confirming they are no longer referenced.
+
+## 11. Client and Server Component architecture
+
+Preserve Next.js Server Components for static content wherever practical.
+
+Use "use client" only for components that require:
+
+- Motion hooks.
+- React refs.
+- Browser-side animation.
+- Client-side state.
+- Runtime diagnostics.
+
+Use small client-side animation boundaries around existing static artwork and typography.
+
+Do not convert the entire website into a single Client Component unnecessarily.
+
+Ensure useScroll receives a valid, mounted DOM ref.
+
+Ensure MotionValues are connected to the actual rendered motion elements.
+
+Avoid ref-forwarding problems between Server and Client Components.
+
+## 12. Static positioning and animation wrappers
+
+Preserve the existing artwork positioning.
+
+Use separate nested wrappers for:
+
+1. Static CSS positioning.
+2. Opening reveal.
+3. Scroll-linked parallax.
+
+Conceptual structure:
+
+<div className="existing-static-positioning">
+  <motion.div style={{ x, y, scale }}>
+    <motion.div
+      initial={openingInitial}
+      animate={openingFinal}
+      transition={openingTransition}
+    >
+      Existing Artwork
+    </motion.div>
+  </motion.div>
+</div>
+
+Adapt this structure to the actual DOM.
+
+Do not overwrite CSS transforms responsible for center alignment or static positioning.
+
+Do not animate the same transform properties through multiple conflicting systems on the same element.
+
+Do not introduce unnecessary wrappers for nonanimated elements.
+
+## 13. Hero primary objective
+
+Implement the approved Hero cinematic camera push-in using Motion for React.
+
+The visitor should feel as though they are travelling deeper into an illustrated South Indian temple environment.
+
+The experience must combine:
+
+- Opening cinematic reveal.
+- Layered environmental depth.
+- Coordinated camera scaling.
+- Foreground separation.
+- Natural architectural movement.
+- Scroll-driven parallax.
+- Smooth forward and reverse scrolling.
+
+Do not implement unrelated floating animations.
+
+Do not introduce generic entrance effects as a replacement for the approved cinematic experience.
+
+## 14. Preserve all 15 Hero assets
+
+Use the existing optimized versions of:
+
+- arch.png
+- bg-temple.png
+- bottom-dec-left.png
+- bottom-dec-right.png
+- dec-bottom.png
+- dec-center-line.png
+- flower-left.png
+- flower-right.png
+- kalash-floor.png
+- kalasham.png
+- lamp-left.png
+- lamp-right.png
+- leaf-left.png
+- leaf-right.png
+- top-flower.png
+
+Preserve original artwork proportions and visual relationships.
+
+Do not generate replacement artwork.
+
+## 15. System A — Opening animation
+
+Use Motion initial, animate, transition and variants.
+
+Create a coordinated opening sequence involving:
+
+1. Golden architectural arch.
+2. Upper flowers.
+3. Hanging brass lamps.
+4. Background temple.
+5. Banana leaves.
+6. Central lotus ornament.
+7. The Wedding Celebration.
+8. Ornamental divider.
+9. A Sacred Union.
+10. Lower decorative ornament.
+11. Sacred foreground arrangement.
+
+Use overlapping entrance timing rather than long sequential delays.
+
+Target total opening duration of approximately 1.4–1.8 seconds.
+
+The sequence should be clearly visible after a normal refresh at the top of the page.
+
+Do not introduce a splash screen.
+
+Do not block scrolling during opening playback.
+
+## 16. Opening animation parameters
+
+Suggested initial values:
+
+Architectural framing:
+
+- Opacity: approximately 0.3 to 1.
+- Y: approximately -20px to 0.
+
+Flowers and lamps:
+
+- Opacity: approximately 0.2 to 1.
+- Y: approximately -20px to 0.
+
+Background temple:
+
+- Gentle opacity reveal.
+- Restrained scale or vertical movement.
+
+Banana leaves:
+
+- Gentle outward-to-final entrance.
+- Preserve natural leaf positioning.
+
+Main heading:
+
+- Opacity: 0 to 1.
+- Y: approximately 30px to 0.
+- Duration: approximately 0.9 seconds.
+
+Decorative ornaments:
+
+- Opacity: 0 to 1.
+- Y: approximately 12–18px to 0.
+
+Use refined easing.
+
+A suitable starting easing curve is:
+
+[0.22, 1, 0.36, 1]
+
+These values are initial creative tuning parameters.
+
+Preserve architectural attachments and grounded foreground contact.
+
+## 17. Opening animation interruption handling
+
+The opening sequence must not interfere with scrolling.
+
+If the visitor scrolls rapidly before opening completion:
+
+- Settle unfinished reveals safely.
+- Ensure meaningful content remains visible.
+- Do not queue delayed animations.
+- Do not force the visitor back to the Hero.
+- Do not block scrolling.
+
+If the page restores at a nonzero scroll position, skip unnecessary opening animations.
+
+The opening animation must not replay merely because the visitor scrolls upward.
+
+Use Motion animation controls or an appropriate declarative state strategy.
+
+Avoid per-frame React state updates.
+
+## 18. System B — Scroll-driven cinematic animation
+
+Use:
+
+- useScroll.
+- useTransform.
+- MotionValues.
+- motion.div.
+
+Create one shared Hero scroll progress source wherever practical.
+
+Map the shared progress to independent layer transforms.
+
+Use responsive transform ranges.
+
+Suggested starting scroll offset:
+
+["start start", "end 25%"]
+
+Inspect actual Hero dimensions.
+
+Adjust the effective range so that important artwork receives meaningful movement while still visible.
+
+Do not introduce artificial scroll spacers.
+
+Do not pin the Hero on mobile.
+
+Do not hijack native scrolling.
+
+## 19. Hero depth planes
+
+Preserve the approved depth model.
+
+Plane 01 — Distant environment:
+
+- Background temple.
+
+Plane 02 — Middle environment:
+
+- Left banana leaves.
+- Right banana leaves.
+
+Plane 03 — Architectural framing:
+
+- Golden arch.
+- Left flowers.
+- Right flowers.
+- Left lamp.
+- Right lamp.
+
+Plane 04 — Sacred foreground:
+
+- Stone floor.
+- Kalasham.
+
+Plane 05 — Lower decorative framing:
+
+- Left bottom ornament.
+- Right bottom ornament.
+
+Plane 06 — Editorial content:
+
+- Lotus ornament.
+- Supporting heading.
+- Main calligraphic heading.
+- Text dividers.
+
+Each visual plane must contribute to a coordinated cinematic experience.
+
+## 20. Initial mobile scroll animation values
+
+Use the following as starting values for tuning.
+
+Background temple:
+
+- Scale: 1 to approximately 1.12–1.18.
+- Y: 0 to approximately +35–50px.
+
+Golden arch:
+
+- Y: 0 to approximately -60px.
+- Scale: 1 to approximately 1.03.
+
+Upper flowers:
+
+- Y: approximately -60px.
+- Small coordinated outward movement.
+
+Hanging lamps:
+
+- Follow architectural framing.
+- Preserve suspension points.
+
+Left banana leaves:
+
+- X: 0 to approximately -25px.
+- Y: 0 to approximately -75px.
+
+Right banana leaves:
+
+- X: 0 to approximately +25px.
+- Y: 0 to approximately -75px.
+
+Kalasham:
+
+- Scale: approximately 1.06–1.10.
+- Contact-aware vertical movement.
+
+Stone floor:
+
+- Bottom-anchored scaling.
+- Preserve grounded contact with the kalasham.
+
+Typography:
+
+- Minimal additional vertical movement.
+- No continuous scaling.
+- No scroll-linked opacity fade.
+
+Lower decorations:
+
+- Restrained outward movement.
+- Preserve bottom-edge contact.
+
+These are starting values, not mandatory final distances.
+
+Tune against the actual visible artwork.
+
+## 21. Responsive animation configuration
+
+Preserve mobile-first priorities.
+
+Mobile:
+
+- Primary cinematic experience.
+- Clearly visible depth.
+- Native touch scrolling.
+- No pinning.
+
+Tablet:
+
+- Adapt movement to the available viewport.
+
+Desktop:
+
+- Larger movement ranges where visually appropriate.
+- Natural scrolling.
+- No mandatory pinning.
+
+Use the existing responsive configuration or a reliable React media-query implementation.
+
+Do not rely on GSAP matchMedia.
+
+Avoid breakpoint gaps.
+
+Handle responsive changes without recreating animations on every scroll event.
+
+## 22. Architectural attachment constraints
+
+The golden arch, upper flowers and hanging lamps must remain visually connected.
+
+Use shared MotionValues where appropriate.
+
+Do not animate connected architectural elements as unrelated floating objects.
+
+Maintain:
+
+- Lamp suspension points.
+- Flower attachment points.
+- Original architectural proportions.
+- Natural overlap.
+
+Preserve the approved static composition at scroll progress zero.
+
+## 23. Kalasham and floor contact
+
+This is a critical visual requirement.
+
+The sacred kalasham and brass lamps must remain grounded on the stone floor.
+
+Use coordinated MotionValues or a shared foreground wrapper.
+
+Preserve the original contact points throughout scaling and translation.
+
+Do not allow the kalasham to appear to float.
+
+Do not expose a blank strip beneath the floor.
+
+Do not separate individual objects inside the combined kalasham artwork.
+
+## 24. Smooth scrolling and interpolation
+
+Use raw scroll-linked MotionValues initially.
+
+Use useTransform to map scroll progress directly to movement.
+
+Do not apply strong spring smoothing to every layer.
+
+Excessive spring smoothing can introduce:
+
+- Delayed movement.
+- Catch-up effects.
+- Reverse-scroll lag.
+- Visual detachment between connected artwork.
+
+If smoothing is necessary, use a carefully tuned useSpring configuration.
+
+Prefer shared smoothing for visually connected layers.
+
+The mobile animation must remain responsive to the actual touch gesture.
+
+## 25. Fast-scroll and reverse-scroll requirements
+
+The animation must support:
+
+- Slow scrolling.
+- Rapid scrolling.
+- Native inertial scrolling.
+- Immediate reverse scrolling.
+- Stopping midway.
+- Returning to the top.
+- Scrolling past the entire Hero quickly.
+
+MotionValues must resolve deterministically from the current scroll position.
+
+Do not queue scroll-linked animations.
+
+Do not trigger React state updates every frame.
+
+Do not accumulate transform values across repeated scrolling.
+
+Do not introduce delayed animation playback when the user has already left the Hero.
+
+## 26. Artwork overscan and clipping
+
+Inspect actual artwork boundaries.
+
+Use sufficient overscan to prevent:
+
+- White gaps.
+- Rectangular image edges.
+- Exposed transparent padding.
+- Horizontal overflow.
+- Blank strips beneath the foreground.
+- Unnatural clipping.
+
+Use transform origins based on the original artwork.
+
+Do not enlarge every layer unnecessarily.
+
+Preserve original image proportions.
+
+## 27. Reduced-motion accessibility
+
+Use Motion's useReducedMotion hook.
+
+Use MotionConfig where appropriate.
+
+When reduced motion is enabled:
+
+- Disable cinematic parallax.
+- Disable nonessential zoom.
+- Disable large entrance movements.
+- Keep meaningful content visible.
+- Preserve the complete static composition.
+- Preserve native scrolling.
+- Preserve countdown functionality.
+
+Do not mistake mobile or touch-device detection for reduced-motion preference.
+
+## 28. Progressive enhancement
+
+Meaningful wedding content must remain visible if:
+
+- JavaScript fails.
+- Hydration is delayed.
+- Motion initialization fails.
+- Reduced motion is enabled.
+
+Do not leave essential content permanently hidden by SSR-generated opacity: 0 styles.
+
+Use an appropriate hydration-aware entrance strategy.
+
+Balance progressive enhancement with a visible opening animation.
+
+Avoid visible initial flash followed by abrupt hiding where practical.
+
+Do not introduce a blank loading screen.
+
+## 29. Mobile performance requirements
+
+Use primarily:
+
+- Transform.
+- Opacity.
+- MotionValues.
+
+Avoid:
+
+- Per-frame React state updates.
+- Layout property animations.
+- Large animated blur filters.
+- Expensive shadows.
+- Animated background gradients.
+- Permanent will-change on every image.
+- Unnecessary GPU layer promotion.
+- WebGL.
+- Three.js.
+- Canvas.
+- Particle systems.
+
+Preserve optimized WebP assets.
+
+Preserve accurate image dimensions.
+
+Use selective critical image loading.
+
+Do not preload all website artwork.
+
+Target smooth 60fps-class animation on capable mobile devices.
+
+Do not claim measured frame rates without actual profiling.
+
+## 30. Development-only Motion diagnostics
+
+Replace the old GSAP diagnostic HUD.
+
+Create a compact collapsible Motion diagnostic panel.
+
+Display:
+
+- React hydration completed.
+- React useEffect executed.
+- Motion client component mounted.
+- Motion animation started.
+- Motion animation completed.
+- Hero root found.
+- Current viewport width.
+- Responsive breakpoint.
+- Reduced-motion preference.
+- Actual scrolling element.
+- Current scroll position.
+- Hero scrollYProgress.
+- Background temple scale.
+- Background temple Y.
+- Current computed temple transform.
+- Any initialization errors.
+
+Provide development-only controls:
+
+- Replay Opening.
+- Heading Motion Smoke Test.
+- Temple Scroll Smoke Test.
+- Restore Cinematic Animation.
+
+Update diagnostics at a limited frequency.
+
+Do not cause page-wide React rerenders.
+
+Do not display diagnostic controls in production.
+
+## 31. Remove development and production animation divergence
+
+The previous implementation used isolated diagnostic animation logic in development and a different GSAP architecture in production.
+
+Avoid repeating this problem.
+
+The final approved Motion cinematic animation must use the same core implementation in development and production.
+
+Diagnostic controls may be development-only.
+
+Temporary smoke tests may be enabled explicitly through diagnostic controls.
+
+The normal website preview must show the actual intended cinematic animation, not only an isolated test animation.
+
+## 32. Preserve the remaining approved animation roadmap
+
+The following creative requirements remain unchanged.
+
+Do not implement them during Phase 5.1.3.
+
+Prepare the Motion architecture to support them later.
+
+### Phase 5.2 — Royal Couple Portrait Unveiling
+
+Use:
+
+- motion.div.
+- whileInView.
+- Variants.
+- Coordinated portrait entrances.
+- Subtle environmental parallax.
+
+Preserve the royal side-by-side portrait composition.
+
+### Phase 5.3 — Wedding Schedule
+
+Use:
+
+- Sequential ceremony reveals.
+- Motion variants.
+- Staggered entrances.
+- Once-only viewport reveals.
+
+Preserve the existing three-card arrangement.
+
+### Phase 5.4 — Gallery
+
+Use:
+
+- Elegant reveal-on-scroll animations.
+- Opacity.
+- Restrained vertical movement.
+- Once-only reveals.
+
+No continuous floating.
+
+No gallery parallax.
+
+### Phase 5.5 — Countdown and Venue
+
+Use:
+
+- Simple sequential viewport reveals.
+- Heading reveal.
+- Counter frame reveal.
+- Venue information reveal.
+- Directions button reveal.
+
+No continuous movement.
+
+No unnecessary countdown number animations.
+
+### Phase 5.6 — Closing
+
+Use:
+
+- Gentle text reveals.
+- Minimal environmental parallax.
+- Natural scrolling.
+
+Preserve the unified elephant and temple pond artwork.
+
+No water animation.
+
+No floating elephants.
+
+### Phase 5.7 — Section transitions
+
+Use:
+
+- Coordinated silk transitions.
+- Floral transitions.
+- Foliage transitions.
+- Continuous environmental depth.
+- Scroll-linked MotionValues.
+
+Maintain seamless section boundaries.
+
+## 33. Wedding functionality preservation
+
+Preserve:
+
+Wedding date:
+
+31 December 2026.
+
+Countdown target:
+
+2026-12-31T00:00:00+05:30
+
+Timezone:
+
+Asia/Kolkata.
+
+Preserve:
+
+- Real-time countdown.
+- One-second updates.
+- Wedding Schedule date synchronization.
+- Google Maps directions.
+- Existing ceremony timings.
+- Existing wedding content.
+
+Do not modify unrelated functional logic.
+
+## 34. Responsive validation
+
+Prioritize:
+
+- 390 × 844.
+- 375 × 812.
+- 393 × 852.
+- 430 × 932.
+- 360 × 800.
+- 320px minimum width.
+
+Maintain desktop and tablet functionality.
+
+Verify that the new Motion wrappers do not change static positioning or introduce unwanted layout shifts.
+
+## 35. Technical validation
+
+Run:
+
+npx tsc --noEmit
+
+npm run lint
+
+npm run build
+
+Verify:
+
+- Motion dependency installed correctly.
+- No active GSAP imports.
+- No active ScrollTrigger instances.
+- No active GSAP ticker integration.
+- No conflicting animation engines.
+- Native scrolling preserved.
+- All six sections present.
+- All 87 PNG assets preserved.
+- All 87 WebP assets preserved.
+- Wedding date preserved.
+- Countdown functionality preserved.
+- Directions link preserved.
+- Only Hero cinematic animations active.
+
+Perform browser testing if available.
+
+Do not fabricate browser verification.
+
+## 36. Actual browser acceptance criteria
+
+Phase 5.1.3 will only receive final approval when the project owner confirms:
+
+1. The opening animation is visibly working after refresh.
+2. The background temple visibly scales while scrolling.
+3. Banana leaves visibly move at different speeds.
+4. The golden arch moves naturally.
+5. Flowers and lamps remain attached.
+6. The kalasham remains grounded.
+7. Forward scrolling is smooth.
+8. Reverse scrolling is smooth.
+9. Fast scrolling does not break animations.
+10. The result feels cinematic rather than static.
+
+Successful compilation alone is not sufficient.
+
+## 37. Required completion report
+
+Return:
+
+PHASE 5.1.3 — MOTION MIGRATION AND HERO CINEMATIC ANIMATION REPORT
+
+Include:
+
+1. Migration status.
+2. Installed Motion package version.
+3. Removed dependencies.
+4. Files created.
+5. Files modified.
+6. Obsolete GSAP infrastructure removed.
+7. Client hydration verification status.
+8. Motion opening smoke test status.
+9. Motion scroll smoke test status.
+10. Opening animation architecture.
+11. Scroll-linked animation architecture.
+12. Actual Hero layer movement values.
+13. Responsive animation configuration.
+14. Native scrolling preservation.
+15. Fast-scroll behaviour.
+16. Reverse-scroll behaviour.
+17. Architectural attachment strategy.
+18. Kalasham-to-floor contact strategy.
+19. Reduced-motion handling.
+20. Performance decisions.
+21. Diagnostic panel instructions.
+22. TypeScript results.
+23. ESLint results.
+24. Production build results.
+25. Actual browser verification results, if available.
+26. Remaining limitations.
+27. Readiness for Phase 5.2.
+
+Do not request mandatory screenshots.
+
+Do not proceed to Phase 5.2 automatically.
+
+Do not mark Phase 5.1 as visually approved until the project owner confirms actual working animation.
+
+Begin the Motion for React migration and Hero cinematic animation implementation now.

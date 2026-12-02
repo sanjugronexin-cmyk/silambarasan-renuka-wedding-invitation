@@ -1,0 +1,1090 @@
+# PHASE 5.1 APPROVED — HERO CINEMATIC CAMERA PUSH-IN AND 2.5D PARALLAX
+
+Phase 4 static visual reconstruction is approved and complete across all six sections.
+
+We are now entering Phase 5 — Cinematic Animation Implementation.
+
+This is the most important creative and technical phase of the project.
+
+The complete 52-point Master Development Specification, Approved Animation Blueprint V2, existing technical foundation and revised mobile-first development priorities remain the permanent source of truth.
+
+## 1. Primary objective
+
+Implement the cinematic animation experience for Section 01 — Hero: A Sacred Union.
+
+Transform the existing static Hero composition into an immersive layered 2.5D temple entrance experience.
+
+The visitor should feel as though they are travelling deeper into a sacred South Indian temple environment while naturally scrolling.
+
+The animation must feel premium, intentional, cinematic and exceptionally smooth.
+
+Mobile is the primary platform.
+
+Desktop and tablet are secondary platforms.
+
+## 2. Creative references
+
+The approved creative references are:
+
+https://rammandir.framer.website/
+
+https://www.sbs.com.au/theboat/
+
+https://lusion.co/
+
+Use the Ram Mandir website as the primary creative inspiration for layered scroll-driven depth and cinematic camera movement.
+
+Use The Boat as inspiration for illustrated environmental storytelling.
+
+Use Lusion as inspiration for motion quality, smoothness and premium visual polish.
+
+Do not copy unrelated layouts or introduce unapproved effects.
+
+Do not claim that the original reference animation values have been extracted unless they have actually been inspected.
+
+Our existing approved Hero artwork and Animation Blueprint V2 remain the implementation authority.
+
+## 3. Scope restrictions
+
+Implement animations only for the Hero section.
+
+Preserve the static compositions of all six sections.
+
+Do not implement:
+
+- Couple animations.
+- Wedding Schedule animations.
+- Gallery animations.
+- Countdown and Venue animations.
+- Closing animations.
+- Final global section transitions.
+- Background music.
+- WebGL.
+- Three.js.
+- Canvas rendering.
+- Particle systems.
+- Unapproved decorative loops.
+
+Do not redesign the existing mobile Hero composition.
+
+Do not change the confirmed wedding date.
+
+Do not modify the functional countdown or Google Maps directions link.
+
+## 4. Mandatory pre-implementation audit
+
+Inspect the actual existing implementation before writing animation code.
+
+Review:
+
+- components/sections/Hero.tsx
+- components/animation/SmoothScrollProvider.tsx
+- components/animation/ParallaxLayer.tsx
+- components/animation/ScrollReveal.tsx
+- hooks/useParallax.ts
+- hooks/useScrollReveal.ts
+- lib/animation-config.ts
+- lib/gsap.ts
+- lib/asset-manifest.ts
+- app/layout.tsx
+- app/page.tsx
+- app/globals.css
+
+Inspect the existing:
+
+- data-hero-layer attributes.
+- data-parallax-inner wrappers.
+- data-reveal-item attributes.
+- Static positioning wrappers.
+- Layer stacking hierarchy.
+- Image loading strategy.
+- Responsive breakpoints.
+- GSAP registration.
+- ScrollTrigger defaults.
+- Lenis integration.
+- Reduced-motion handling.
+- Touch-device handling.
+
+Reuse the existing architecture wherever appropriate.
+
+Do not create duplicate animation systems.
+
+If the existing implementation differs from the planned architecture, adapt to the actual code and report the differences.
+
+## 5. Original Hero artwork
+
+Preserve the existing 15 Hero assets:
+
+- arch.png
+- bg-temple.png
+- bottom-dec-left.png
+- bottom-dec-right.png
+- dec-bottom.png
+- dec-center-line.png
+- flower-left.png
+- flower-right.png
+- kalash-floor.png
+- kalasham.png
+- lamp-left.png
+- lamp-right.png
+- leaf-left.png
+- leaf-right.png
+- top-flower.png
+
+Continue using the optimized WebP derivatives.
+
+Do not regenerate or replace the original artwork.
+
+Do not flatten the Hero into a single background image.
+
+The existing independently positioned layers are essential to the cinematic depth effect.
+
+## 6. Animation philosophy
+
+The Hero animation must create a coordinated cinematic camera illusion.
+
+Do not treat the Hero as a collection of unrelated floating images.
+
+Every movement should contribute to one coherent environmental experience.
+
+The visitor should perceive:
+
+- A distant temple environment.
+- Architectural framing.
+- Foreground depth.
+- Natural separation between visual planes.
+- Gentle camera advancement.
+- A sacred focal point.
+- Smooth continuation into the next section.
+
+The experience must remain elegant rather than exaggerated.
+
+The animation must never compromise the readability of the wedding invitation.
+
+## 7. Animation structure
+
+Implement two independent animation systems within the Hero:
+
+SYSTEM A — Initial opening reveal.
+
+SYSTEM B — Scroll-driven cinematic camera push-in.
+
+The initial reveal must run naturally when the page opens.
+
+The scroll-driven animation must respond directly to the visitor's scroll position.
+
+Do not combine both systems into a single uncontrolled timeline.
+
+Avoid conflicting transforms between opening reveals and scroll-linked movement.
+
+Use separate nested animation wrappers when necessary.
+
+## 8. System A — Initial cinematic opening
+
+Create a refined initial opening sequence.
+
+The Hero should feel as though an illustrated royal wedding invitation is gracefully coming to life.
+
+Suggested sequence:
+
+1. Golden architectural framing becomes visible naturally.
+2. Upper floral decorations and hanging lamps reveal gently.
+3. Central lotus ornament reveals.
+4. "The Wedding Celebration" reveals.
+5. Ornamental divider reveals.
+6. "A Sacred Union" reveals.
+7. Lower decorative ornament reveals.
+
+The temple background and sacred foreground should remain visually grounded throughout.
+
+Do not hide the entire page behind a loading animation.
+
+Do not implement a splash screen.
+
+Do not prevent visitors from scrolling while the opening animation runs.
+
+Do not introduce artificial loading delays.
+
+## 9. Opening reveal timing
+
+Target an approximately 1.2–1.6 second coordinated opening sequence.
+
+Initial timing guidance:
+
+- Decorative framing: approximately 0.6–0.8 seconds.
+- Lotus ornament: approximately 0.5–0.7 seconds.
+- Upper text: approximately 0.6–0.8 seconds.
+- Main calligraphic heading: approximately 0.8–1.0 seconds.
+- Lower ornament: approximately 0.5–0.7 seconds.
+- Controlled overlap between animation steps.
+
+Use refined easing such as power2.out or power3.out.
+
+Avoid aggressive elastic or bounce easing.
+
+Do not create a long sequence where every element waits for the previous animation to finish.
+
+The opening should feel fluid and unified.
+
+## 10. Opening reveal movement
+
+Use restrained opacity and transform-based reveals.
+
+Suggested initial entrance movement:
+
+- Upper ornaments: approximately 8–16px.
+- Supporting text: approximately 10–18px.
+- Main heading: approximately 16–24px.
+- Lower ornament: approximately 8–12px.
+
+These are initial tuning values.
+
+Preserve the existing final static positions.
+
+Do not distort calligraphic text.
+
+Do not animate letter spacing aggressively.
+
+Do not split the MonteCarlo heading into individual characters if doing so breaks connected calligraphic letterforms.
+
+Reveal the heading as a complete typographic composition or appropriately grouped lines.
+
+Avoid large animated blur effects.
+
+## 11. Opening reveal interruption safety
+
+Visitors may begin scrolling immediately after the website opens.
+
+The opening animation must not interfere with the scroll-driven cinematic timeline.
+
+If the visitor rapidly scrolls beyond the Hero:
+
+- Complete or safely settle the opening reveal.
+- Ensure all meaningful text remains visible.
+- Do not queue delayed opening animations.
+- Do not force the visitor back to the Hero.
+- Do not lock scrolling.
+- Do not replay the opening animation when the visitor scrolls upward.
+
+Handle initial page restoration at a nonzero scroll position.
+
+If the page loads while the visitor is already beyond the Hero, skip or settle unnecessary opening animations.
+
+## 12. System B — Scroll-driven cinematic camera push-in
+
+Implement a coordinated GSAP ScrollTrigger timeline for the Hero's layered environmental movement.
+
+The effect should simulate a gentle forward camera movement into the illustrated temple environment.
+
+Use:
+
+- Differential layer translation.
+- Controlled scaling.
+- Carefully coordinated visual depth.
+- Stable focal-point positioning.
+- Natural foreground separation.
+
+Do not use an actual 3D camera.
+
+Do not use CSS perspective transforms that distort the supplied artwork.
+
+The result should be a high-quality 2.5D cinematic illusion.
+
+## 13. Scroll progress architecture
+
+Use one coordinated Hero cinematic timeline wherever practical.
+
+The timeline should be driven by the Hero's actual scroll progress.
+
+Recommended initial trigger strategy:
+
+- Trigger: Hero section root.
+- Start: top top.
+- End: bottom top.
+- Scrub: true.
+- Invalidate on refresh: true.
+
+Inspect the actual Hero section dimensions and adjust the effective animation range if needed.
+
+Do not blindly use the same scroll distance across all viewport sizes.
+
+The camera effect should develop while the Hero is meaningfully visible.
+
+Avoid spending most of the animation range on artwork that has already left the viewport.
+
+Do not use artificial scroll spacer sections on mobile.
+
+## 14. Mobile scrolling — mandatory
+
+Do not pin the Hero on mobile.
+
+Do not create a scroll-lock sequence.
+
+Do not force visitors to complete the cinematic animation before reaching the Couple section.
+
+Do not intercept or replace native touch gestures.
+
+Preserve natural Android Chrome and iOS Safari scrolling.
+
+The cinematic effect must work during ordinary vertical touch scrolling.
+
+A visitor should be able to:
+
+- Scroll slowly.
+- Scroll rapidly.
+- Flick through the Hero.
+- Reverse direction immediately.
+- Stop midway.
+- Resume scrolling.
+- Return to the top.
+
+The animation must remain synchronized with the actual scroll position.
+
+## 15. Desktop pinning policy
+
+Desktop pinning is not required for this phase.
+
+First implement a smooth natural non-pinned Hero experience across all devices.
+
+Only consider desktop-specific pinning later if it produces a clearly superior cinematic result without introducing:
+
+- Scroll hijacking.
+- Excessive scroll distance.
+- Layout shifts.
+- Unnatural transitions.
+- Performance problems.
+
+Do not implement desktop pinning automatically.
+
+Mobile remains the primary design target.
+
+## 16. Layer depth model
+
+Organize the Hero into coordinated visual planes.
+
+PLANE 01 — Distant environment:
+
+- bg-temple.png
+
+PLANE 02 — Middle environment:
+
+- leaf-left.png
+- leaf-right.png
+
+PLANE 03 — Architectural framing:
+
+- arch.png
+- flower-left.png
+- flower-right.png
+- lamp-left.png
+- lamp-right.png
+
+PLANE 04 — Sacred foreground:
+
+- kalasham.png
+- kalash-floor.png
+
+PLANE 05 — Lower decorative framing:
+
+- bottom-dec-left.png
+- bottom-dec-right.png
+
+PLANE 06 — Editorial typography and ornaments:
+
+- top-flower.png
+- dec-center-line.png
+- dec-bottom.png
+- Existing Hero text.
+
+Use the actual current DOM and artwork overlap to determine final transform relationships.
+
+Do not assume that every asset requires an independent animation.
+
+Visually connected artwork may need shared movement.
+
+## 17. Initial parallax tuning values
+
+Use the following as desktop-equivalent starting values from Approved Animation Blueprint V2.
+
+These are not rigid requirements.
+
+Background temple:
+
+- Y translation: approximately -30px.
+- Scale: up to 1.15.
+
+Stone floor:
+
+- Y translation: approximately -45px.
+
+Sacred kalasham:
+
+- Y translation: approximately -80px.
+- Scale: up to 1.15.
+
+Left banana leaves:
+
+- Y translation: approximately -120px.
+- X translation: approximately -30px.
+
+Right banana leaves:
+
+- Y translation: approximately -120px.
+- X translation: approximately +30px.
+
+Golden arch:
+
+- Y translation: approximately -100px.
+
+Upper floral decorations:
+
+- Y translation: approximately -140px.
+
+Hanging brass lamps:
+
+- Y translation: approximately -90px.
+
+Lower decorative framing:
+
+- Y translation: approximately -130px.
+
+Tune these values against actual artwork positioning, section height and visual relationships.
+
+Do not apply every value blindly.
+
+Reduce or coordinate movement wherever necessary to preserve grounded objects, architectural connections and seamless artwork boundaries.
+
+## 18. Responsive animation intensity
+
+Use the existing animation configuration.
+
+Initial responsive multipliers:
+
+Desktop, 1024px and above:
+
+- Parallax multiplier: 1.0.
+- Maximum Hero zoom: approximately 1.15.
+
+Tablet, 768px–1023px:
+
+- Parallax multiplier: 0.75.
+- Maximum Hero zoom: approximately 1.10.
+
+Mobile, below 768px:
+
+- Parallax multiplier: 0.55.
+- Maximum Hero zoom: approximately 1.06.
+
+These are starting values.
+
+The mobile animation must remain visibly cinematic.
+
+Do not reduce mobile motion until the intended depth effect becomes imperceptible.
+
+Conversely, do not increase movement until artwork detaches, clips or becomes visually uncomfortable.
+
+Tune individual layers independently when required.
+
+Report the actual final values.
+
+## 19. Distant temple movement
+
+The background temple should create a sense of distant environmental depth.
+
+Use restrained translation and scaling.
+
+The temple should appear to approach gradually as the visitor scrolls.
+
+Requirements:
+
+- Preserve original proportions.
+- Maintain the central architectural focal point.
+- Avoid exposing rectangular image edges.
+- Avoid interfering with text readability.
+- Avoid exaggerated zoom.
+- Avoid excessive GPU texture enlargement.
+
+Use an appropriate transform origin based on the visible temple composition.
+
+Do not animate background-position continuously if transform-based movement can achieve the same result.
+
+## 20. Golden arch movement
+
+The golden arch should behave like a coherent architectural foreground frame.
+
+As the visitor scrolls, the arch should move naturally out of the visual composition.
+
+Maintain:
+
+- Original architectural proportions.
+- Natural pillar relationships.
+- Consistent perspective.
+- No visible gaps.
+- No unnatural stretching.
+
+Do not independently distort the arch's internal architectural elements.
+
+Ensure the movement does not expose empty background regions.
+
+## 21. Upper flowers and hanging lamps
+
+The upper floral decorations and brass lamps should move in coordination with their supporting architecture.
+
+Although the initial blueprint includes different movement values, preserve their visual attachment points.
+
+Do not allow:
+
+- Lamps to detach from their suspension points.
+- Flowers to float away from the arch.
+- Visible gaps between connected ornaments.
+- Decorative artwork to move across important text.
+
+Where necessary, use shared architectural movement with smaller independent local offsets.
+
+Do not implement continuous swinging or oscillation.
+
+The motion must remain scroll-linked and deterministic.
+
+## 22. Banana leaf separation
+
+The banana leaves should contribute to the perception of camera advancement.
+
+Use restrained outward separation:
+
+- Left leaves move slightly left.
+- Right leaves move slightly right.
+
+Combine with controlled vertical translation.
+
+The effect should suggest that the visitor is moving through the foreground foliage.
+
+Maintain:
+
+- Natural leaf proportions.
+- Organic movement.
+- Balanced composition.
+- No excessive horizontal cropping.
+- No visible image boundaries.
+- No interference with the central temple or typography.
+
+Do not introduce independent continuous leaf floating.
+
+## 23. Sacred kalasham — primary foreground focal point
+
+The sacred kalasham is the Hero's primary foreground focal point.
+
+The existing kalasham.png asset contains a unified ceremonial arrangement.
+
+Preserve its internal composition.
+
+Do not separate:
+
+- Kalash.
+- Coconut.
+- Leaves.
+- Garland.
+- Brass lamps.
+- Floral elements.
+
+Use coordinated scaling and translation to strengthen the camera push-in illusion.
+
+Maintain a stable visual focal point.
+
+Avoid excessive zoom that crops important ceremonial details.
+
+## 24. Kalasham and stone floor contact — critical
+
+The kalasham must remain visually grounded on kalash-floor.png throughout the entire animation.
+
+The original proposed independent Y translations may cause the kalasham to detach from the floor.
+
+Do not accept that visual flaw.
+
+Inspect the actual static contact relationship.
+
+Implement one of the following as appropriate:
+
+- Shared foreground movement wrapper.
+- Coordinated floor and kalasham transforms.
+- A shared base translation with restrained local depth movement.
+- Contact-aware transform origins and offsets.
+
+The final animation must preserve the appearance that the sacred objects rest naturally on the stone platform.
+
+Do not animate the kalasham as though it is floating in midair.
+
+Do not expose gaps beneath the lamps or ceremonial arrangement.
+
+This visual relationship is more important than preserving the original numerical parallax values.
+
+## 25. Lower decorative framing
+
+Animate the lower decorative elements only as needed to reinforce foreground depth.
+
+Preserve their relationship with the floor and lower Hero composition.
+
+Avoid:
+
+- Unnatural independent floating.
+- Visible artwork detachment.
+- Horizontal overflow.
+- Abrupt clipping.
+- Exposed blank areas.
+
+Prepare the lower composition for the future Hero-to-Couple transition.
+
+Do not implement the final cross-section transition during Phase 5.1.
+
+## 26. Hero typography during scrolling
+
+The Hero text must remain elegant and readable.
+
+The typography should participate naturally in the overall scroll experience.
+
+Do not apply aggressive parallax to the main calligraphic heading.
+
+Do not continuously scale the heading with the environmental camera movement.
+
+Do not distort or rotate the text.
+
+Do not fade out important wedding information before the visitor has had a reasonable opportunity to read it.
+
+Prefer natural document scrolling with minimal additional movement where appropriate.
+
+Keep typography animation independent from environmental camera transforms.
+
+## 27. Static positioning versus animated transforms
+
+Preserve the existing stable positioning wrappers.
+
+Apply GSAP transforms only to dedicated inner animation targets.
+
+Do not overwrite existing CSS transforms responsible for:
+
+- Center alignment.
+- Static artwork positioning.
+- Responsive layout.
+- Original layer offsets.
+- Existing decorative rotation.
+
+If an element already uses transform for layout, introduce or reuse an independent inner animation wrapper.
+
+Use separate nested targets for:
+
+- Static positioning.
+- Opening reveal.
+- Scroll-linked parallax.
+
+Do not allow multiple animation systems to compete for the same transform properties on the same DOM element.
+
+## 28. Scroll synchronization
+
+Preserve the existing SmoothScrollProvider architecture.
+
+There must be only one active Lenis instance where Lenis is enabled.
+
+There must be only one synchronized GSAP ticker integration for Lenis.
+
+Do not create a second requestAnimationFrame loop for Lenis.
+
+Do not enable Lenis autoRaf while also driving it through gsap.ticker.
+
+Do not initialize a separate Lenis instance inside Hero.tsx.
+
+Preserve the existing native touch scrolling behavior.
+
+Use ScrollTrigger's native scroll tracking on mobile.
+
+## 29. Scrub behavior
+
+Use scrub: true as the initial scroll-linked animation configuration.
+
+Avoid combining strong Lenis smoothing with long ScrollTrigger scrub durations.
+
+Excessive double smoothing can cause:
+
+- Delayed movement.
+- Animation lag.
+- Catch-up effects.
+- Poor reverse-scroll responsiveness.
+- Visual disconnection from touch gestures.
+
+On mobile, prioritize immediate synchronization with native touch scrolling.
+
+Do not add a long scrub delay merely to make the animation appear smoother.
+
+Use ease: none for scroll-linked timeline segments unless a specific coordinated cinematic progression requires otherwise.
+
+## 30. Fast-scroll handling — mandatory
+
+The Hero must remain stable during rapid scrolling.
+
+If a visitor quickly flicks from the top of the website into another section:
+
+- Scroll-linked animation progress must resolve correctly.
+- Opening reveal must not remain unfinished.
+- No delayed animation queue may continue unnecessarily.
+- No artwork may remain incorrectly hidden.
+- No layout shifts may occur.
+- No scroll position corrections may be forced.
+
+The animation must not depend on the visitor scrolling at a particular speed.
+
+Do not use artificial scroll-speed restrictions.
+
+## 31. Reverse-scroll handling
+
+When the visitor scrolls upward:
+
+- Scroll-linked Hero movement must reverse naturally.
+- Every environmental layer must return to the correct position.
+- Camera scaling must reverse consistently.
+- Foreground contact must remain intact.
+- No animations may accumulate.
+- No duplicate timelines may be created.
+- No visual flickering may occur.
+
+The initial opening reveal should not replay.
+
+The scroll-driven cinematic timeline should be reversible.
+
+Keep these two behaviors independent.
+
+## 32. Transform origins and overscan
+
+Inspect the actual visible artwork boundaries and transparent padding.
+
+Choose appropriate transform origins for each visual plane.
+
+Use sufficient overscan where movement could expose an image boundary.
+
+Ensure:
+
+- No white gaps.
+- No rectangular image edges.
+- No blank background strips.
+- No visible transparent clipping artifacts.
+- No exposed artwork boundaries during reverse scrolling.
+
+Do not enlarge every artwork layer unnecessarily.
+
+Use targeted overscan and controlled movement.
+
+Preserve the original static composition as closely as possible.
+
+## 33. Hero-to-Couple boundary safety
+
+The Hero animation must not damage the beginning of the Couple section.
+
+Preserve:
+
+- Existing section order.
+- Existing document flow.
+- Existing Hero height.
+- Existing Couple position.
+- Continuous warm background.
+- Natural lower Hero artwork boundary.
+
+Do not use negative margins or artificial scroll spacers without a demonstrated need.
+
+Do not allow moving foreground artwork to overlap Couple text.
+
+Do not implement final cross-section animation choreography yet.
+
+That work remains reserved for Phase 5.7.
+
+## 34. Mobile viewport handling
+
+Prioritize:
+
+- 390 × 844.
+- 375 × 812.
+- 393 × 852.
+- 430 × 932.
+- 360 × 800.
+- 320px minimum supported width.
+
+Account for mobile browser address bar expansion and collapse.
+
+Preserve stable viewport sizing.
+
+Avoid unnecessary ScrollTrigger refresh calls caused by minor browser toolbar height changes.
+
+Handle meaningful orientation and viewport width changes appropriately.
+
+Do not recreate the entire animation timeline on every minor resize event.
+
+Use the existing responsive matchMedia architecture where appropriate.
+
+## 35. Reduced-motion accessibility
+
+Respect prefers-reduced-motion: reduce.
+
+When reduced motion is enabled:
+
+- Disable cinematic parallax.
+- Disable camera zoom.
+- Disable nonessential opening movement.
+- Preserve the complete static Hero composition.
+- Keep all meaningful text visible.
+- Preserve native scrolling.
+- Preserve countdown and venue functionality.
+
+Do not leave hidden animation initial states active.
+
+Handle changes to reduced-motion preferences safely where supported.
+
+## 36. Animation lifecycle
+
+Use the existing @gsap/react and GSAP context architecture where appropriate.
+
+Ensure:
+
+- Scoped selectors.
+- Proper timeline cleanup.
+- Proper ScrollTrigger cleanup.
+- MatchMedia cleanup.
+- React Strict Mode compatibility.
+- No duplicate triggers after remount.
+- No memory leaks.
+- No orphaned animation callbacks.
+- No global destruction of unrelated ScrollTriggers.
+
+Use section-scoped cleanup.
+
+Do not call ScrollTrigger.killAll() as a routine component cleanup mechanism.
+
+## 37. Image loading and animation readiness
+
+The Hero must not animate against unresolved artwork dimensions.
+
+Preserve explicit image dimensions and reserved layout space.
+
+Ensure critical Hero artwork is available as early as practical.
+
+Audit the existing five high-priority Hero assets.
+
+Only retain high fetch priority where genuinely useful for initial rendering.
+
+Do not preload all 87 website assets.
+
+Do not block the entire Hero until every decorative image has loaded.
+
+Coordinate necessary layout refreshes with font readiness and critical image settlement.
+
+Do not call ScrollTrigger.refresh() continuously during image loading or scrolling.
+
+Avoid animation startup that creates blank frames.
+
+## 38. Progressive enhancement
+
+The complete Hero must remain usable if:
+
+- JavaScript loads slowly.
+- GSAP initialization is delayed.
+- Animation setup fails.
+- Reduced motion is enabled.
+- The browser does not support a nonessential animation feature.
+
+Meaningful content should remain visible by default.
+
+Do not permanently hide the Hero with CSS opacity: 0 before successful animation initialization.
+
+Ensure failed animation initialization cannot leave the invitation invisible.
+
+## 39. Mobile GPU and rendering performance
+
+Use transform and opacity as the primary animated properties.
+
+Avoid animating:
+
+- Width.
+- Height.
+- Top.
+- Left.
+- Margin.
+- Padding.
+- Large CSS filters.
+- Box shadows.
+- Background gradients.
+- Expensive clip-path shapes.
+
+Avoid unnecessary layout recalculation during scrolling.
+
+Do not use React state to track scroll progress.
+
+Do not trigger React rerenders for every animation frame.
+
+Avoid permanent will-change declarations on every artwork layer.
+
+Use GPU promotion selectively and only where beneficial.
+
+Consider decoded image texture memory, not just compressed WebP file size.
+
+Avoid creating unnecessarily large compositing layers.
+
+## 40. Performance targets
+
+Target smooth 60fps-class motion on capable mobile devices.
+
+This is a performance goal, not a guaranteed measured result.
+
+Prioritize:
+
+- Responsive touch scrolling.
+- Low animation latency.
+- Stable visual composition.
+- Minimal layout work.
+- Efficient compositing.
+- Controlled image decoding.
+- Fast initial rendering.
+
+Do not claim a measured frame rate without actual browser profiling.
+
+If browser profiling is unavailable, report the limitation.
+
+## 41. Implementation organization
+
+Keep Hero animation logic isolated and maintainable.
+
+Use a dedicated Hero animation hook or component if appropriate to the existing architecture.
+
+Keep configurable movement values in lib/animation-config.ts where practical.
+
+Avoid placing large amounts of imperative animation logic directly inside unrelated UI components.
+
+Preserve the existing reusable animation foundation.
+
+Do not introduce unnecessary dependencies.
+
+Document the relationship between:
+
+- Opening reveal timeline.
+- Scroll-driven cinematic timeline.
+- Responsive movement configuration.
+- Static artwork wrappers.
+- Animation cleanup.
+
+## 42. Development diagnostics
+
+Use existing development-only diagnostics where appropriate.
+
+If necessary, add development-only information for:
+
+- Hero timeline initialization.
+- Active responsive breakpoint.
+- Reduced-motion state.
+- Active scroll progress.
+- Number of Hero-specific ScrollTriggers.
+
+Do not add visible diagnostic overlays to the production wedding invitation.
+
+Do not leave continuous console logging inside animation update callbacks.
+
+Do not enable production ScrollTrigger markers.
+
+## 43. Browser testing requirements
+
+If browser testing is available, test:
+
+1. Initial Hero opening.
+2. Slow downward scrolling.
+3. Rapid touch scrolling.
+4. Immediate reverse scrolling.
+5. Repeated up-and-down scrolling.
+6. Returning to the top.
+7. Scrolling before opening reveal completion.
+8. Page restoration at nonzero scroll position.
+9. Mobile orientation change.
+10. Reduced-motion behavior.
+11. Hero-to-Couple boundary.
+12. Kalasham-to-floor contact.
+13. Lamp-to-architecture attachment.
+14. Artwork edge exposure.
+15. Horizontal overflow.
+16. Animation frame performance.
+17. Timeline cleanup.
+
+Prioritize actual mobile viewport testing.
+
+If browser testing is unavailable, explicitly distinguish:
+
+- Verified code behavior.
+- Verified build behavior.
+- Expected animation behavior.
+- Unverified visual behavior.
+- Unverified real-device performance.
+
+Do not fabricate screenshots or browser test results.
+
+## 44. Technical validation
+
+Run:
+
+- npx tsc --noEmit
+- npm run lint
+- npm run build
+
+Verify:
+
+- All six sections remain present.
+- All original PNG assets remain preserved.
+- All optimized WebP derivatives remain preserved.
+- Hero artwork mapping remains correct.
+- Hero static composition remains intact.
+- Only Hero cinematic animations are active.
+- Existing Lenis integration remains singular.
+- GSAP and ScrollTrigger lifecycle cleanup is correct.
+- Native mobile touch scrolling is preserved.
+- Reduced-motion handling is correct.
+- No unnecessary dependencies are introduced.
+- Countdown remains configured to 31 December 2026 IST.
+- Wedding Schedule dates remain synchronized.
+- Get Directions remains functional.
+- Remaining five sections retain their static compositions.
+
+## 45. Required completion report
+
+Return a detailed PHASE 5.1 HERO CINEMATIC ANIMATION COMPLETION REPORT containing:
+
+1. Implementation status.
+2. Files created or modified.
+3. Existing architecture audit findings.
+4. Opening reveal timeline structure.
+5. Actual opening animation duration.
+6. Scroll-driven cinematic timeline structure.
+7. ScrollTrigger start and end configuration.
+8. Complete animated layer mapping.
+9. Actual desktop movement values.
+10. Actual tablet movement values.
+11. Actual mobile movement values.
+12. Transform origin decisions.
+13. Kalasham-to-floor contact strategy.
+14. Lamp and floral attachment strategy.
+15. Artwork overscan strategy.
+16. Typography animation strategy.
+17. Native mobile touch scrolling preservation.
+18. Lenis and GSAP synchronization.
+19. Fast-scroll handling.
+20. Reverse-scroll handling.
+21. Opening reveal interruption handling.
+22. Reduced-motion behavior.
+23. Animation lifecycle and cleanup.
+24. Image loading and performance decisions.
+25. Hero-to-Couple boundary preservation.
+26. Browser testing results, if available.
+27. TypeScript validation.
+28. ESLint validation.
+29. Production build results.
+30. Known limitations.
+31. Readiness for Phase 5.2 — Royal Couple Portrait Unveiling.
+
+Do not request mandatory screenshots from the project owner.
+
+The project owner will provide screenshots or describe issues only when corrections are required.
+
+Do not proceed to Phase 5.2 automatically.
+
+Wait for the next implementation instruction.
+
+Begin Phase 5.1 cinematic Hero animation implementation now.

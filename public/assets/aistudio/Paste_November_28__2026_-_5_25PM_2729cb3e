@@ -1,0 +1,1202 @@
+# PHASE 4.5 APPROVED — COUNTDOWN AND VENUE RECONSTRUCTION
+
+Proceed with Section 05 — Countdown and Venue.
+
+Before beginning, confirm that Phase 4.4 has been completed successfully and that TypeScript, ESLint and production build validations have passed.
+
+The complete 52-point Master Development Specification, Approved Animation Blueprint V2, existing technical foundation and revised mobile-first priorities remain the permanent source of truth.
+
+## 1. Primary objective
+
+Reconstruct Section 05 — Countdown and Venue with exceptional visual fidelity to:
+
+references/section-5.png
+
+Create a premium South Indian wedding countdown and venue composition using the original floral artwork, ornamental countdown frames, traditional decorative elements and maroon silk artwork.
+
+This section must feel like the fifth chapter of one continuous cinematic wedding invitation.
+
+Mobile visual fidelity is the highest priority.
+
+Unlike previous static reconstruction phases, this phase includes implementing the countdown functionality and Google Maps directions button.
+
+Final cinematic animations remain deferred until Phase 5.
+
+## 2. Scope restrictions
+
+Implement only the Countdown and Venue section.
+
+Preserve the completed:
+
+- Hero.
+- Couple.
+- Wedding Schedule.
+- Gallery.
+
+Do not implement:
+
+- Closing section.
+- Final GSAP animation timelines.
+- Countdown parallax.
+- Venue parallax.
+- Continuous decorative animations.
+- Animated number flipping.
+- Background music.
+- Embedded interactive maps.
+
+Do not redesign previously completed sections.
+
+Do not modify the global animation architecture unnecessarily.
+
+## 3. Reference screenshot inspection
+
+Open and carefully inspect:
+
+references/section-5.png
+
+Analyze the actual screenshot before implementation.
+
+Identify:
+
+- Original section dimensions and aspect ratio.
+- Upper-left floral decorations.
+- Upper-right floral decorations.
+- Central lotus ornament.
+- Countdown calligraphic heading.
+- Uppercase supporting heading.
+- Ornamental horizontal divider.
+- Four individual countdown frames.
+- Countdown number typography.
+- Countdown unit labels.
+- Spacing between countdown frames.
+- Right-side foliage.
+- Venue heading.
+- Ornamental venue address frame.
+- Location pin.
+- Venue name.
+- Venue address.
+- Get Directions button.
+- Lower-left floral composition.
+- Lower-right floral composition.
+- Lower-right maroon silk drape.
+- Background colors.
+- Negative space.
+- Layer hierarchy.
+- Section transition boundaries.
+
+Use the actual screenshot as the primary visual authority.
+
+Do not implement the section from text descriptions alone.
+
+Do not use the flattened reference screenshot as a background image.
+
+## 4. Original Countdown and Venue assets
+
+Use the 12 verified PNG assets inside:
+
+public/assets/countdown/
+
+Exact filenames:
+
+- address-frame.png
+- bottom-left-floral-2.png
+- bottom-left-floral.png
+- bottom-right-floral.png
+- bottom-right-saree.png
+- direction-bg.png
+- frame.png
+- right-center-leaf.png
+- text-divider.png
+- top-flower.png
+- top-left-floral.png
+- top-right-floral.png
+
+Use the existing typed asset manifest and DecorativeImage component.
+
+Prefer optimized WebP derivatives inside:
+
+public/assets-optimized/countdown/
+
+Preserve all original PNG files.
+
+Do not generate replacement artwork.
+
+Do not introduce unrelated decorative elements.
+
+## 5. Asset inspection and mapping
+
+Inspect all 12 original assets individually.
+
+Determine:
+
+- Natural image dimensions.
+- Actual visible artwork boundaries.
+- Internal transparent padding.
+- Aspect ratios.
+- Intended visual roles.
+- Correct positioning.
+- Layer hierarchy.
+- Overlap relationships.
+- Appropriate reuse of ornamental artwork.
+
+Do not assume that filenames alone determine exact positioning.
+
+Map every asset against the original screenshot.
+
+The frame.png asset should be reused for all four countdown units.
+
+Other decorative assets should be repeated only where the reference requires it.
+
+Preserve original artwork proportions.
+
+## 6. Approved visual direction
+
+The Countdown and Venue section should communicate:
+
+- Anticipation of the wedding.
+- Sacred celebration.
+- Traditional South Indian elegance.
+- Warm hospitality.
+- Premium ornamental design.
+- Clear and accessible wedding information.
+
+Avoid:
+
+- Modern digital countdown dashboards.
+- Generic rectangular countdown cards.
+- Flip-clock animations.
+- Neon numbers.
+- Glassmorphism.
+- Artificial drop shadows.
+- Generic location cards.
+- Unapproved borders.
+- Modern map widgets.
+- Unnecessary interactive controls.
+
+The supplied original artwork must define the visual identity.
+
+## 7. Gallery-to-Countdown transition
+
+Create a seamless visual transition from the Gallery into the Countdown section.
+
+Use the existing lower Gallery silk, floral artwork and atmospheric scenery as the preceding visual boundary.
+
+Introduce the Countdown's upper floral decorations naturally.
+
+Maintain the continuous warm peach-ivory canvas.
+
+Avoid:
+
+- Hard horizontal section boundaries.
+- White gaps.
+- Abrupt background color changes.
+- Unnecessary blank space.
+- Visible rectangular artwork boundaries.
+- Unnatural overlapping.
+
+Prepare the static boundary for future section transitions.
+
+Do not implement animated transitions yet.
+
+## 8. Background canvas
+
+Sample the actual background tones from references/section-5.png.
+
+Preserve the established visual identity:
+
+- Warm peach highlights.
+- Soft ivory negative space.
+- Deep maroon typography.
+- Antique gold ornamentation.
+- Traditional floral details.
+
+Use the existing design tokens.
+
+Introduce subtle section-specific gradients only where necessary to match the reference.
+
+Maintain tonal continuity with the Gallery and future Closing section.
+
+## 9. Upper floral composition
+
+Use:
+
+- top-left-floral.png
+- top-right-floral.png
+
+Recreate the original hanging floral decorations framing the upper portion of the Countdown section.
+
+Requirements:
+
+- Preserve natural floral proportions.
+- Maintain original flower colors.
+- Preserve important decorative details.
+- Match the reference's placement.
+- Maintain balanced visual weight.
+- Avoid covering the heading.
+- Avoid excessive cropping.
+
+Do not implement continuous floral movement.
+
+Prepare the artwork for the approved section-boundary transition system only.
+
+## 10. Countdown heading composition
+
+Recreate the approved reference text:
+
+Countdown
+
+TO OUR WEDDING
+
+Use the approved typography:
+
+- MonteCarlo for "Countdown".
+- Lora for "TO OUR WEDDING".
+
+Use:
+
+- top-flower.png
+- text-divider.png
+
+Inspect their actual visual roles before positioning them.
+
+Match the reference's:
+
+- Ornament size.
+- Typography scale.
+- Letter spacing.
+- Vertical rhythm.
+- Centered alignment.
+- Deep maroon text color.
+- Negative space.
+
+Use a semantic H2 for the Countdown heading.
+
+Prevent clipping of MonteCarlo calligraphic swashes.
+
+Do not introduce unapproved supporting text.
+
+## 11. Countdown frames — highest visual priority
+
+Use:
+
+frame.png
+
+Recreate the four original ornamental countdown frames.
+
+The four units must appear in this exact order:
+
+Days
+
+Hours
+
+Minutes
+
+Seconds
+
+Each unit must contain:
+
+- Original ornamental gold frame.
+- Countdown number.
+- Corresponding unit label.
+
+Use the original frame artwork rather than recreating it with CSS borders.
+
+Inspect the transparent interior and ornamental edges before positioning the text.
+
+Maintain:
+
+- Original frame proportions.
+- Balanced horizontal spacing.
+- Consistent frame dimensions.
+- Centered countdown numbers.
+- Consistent label alignment.
+- Natural antique gold appearance.
+
+Do not add another decorative frame around the original frame.
+
+Do not add artificial shadows.
+
+## 12. Reference countdown values
+
+The reference screenshot displays:
+
+68 Days
+
+14 Hours
+
+32 Minutes
+
+16 Seconds
+
+These values are visual demonstration content only.
+
+They are not the actual remaining wedding duration.
+
+Use these values only as the initial design preview when the actual wedding date has not been configured.
+
+Do not treat these values as a real countdown.
+
+Do not invent a wedding date to reproduce these numbers.
+
+## 13. Mobile countdown arrangement — critical requirement
+
+Preserve the original four-column countdown arrangement on mobile.
+
+Do not automatically stack the countdown units vertically.
+
+Do not convert them into a two-by-two dashboard layout.
+
+Prioritize the original composition at:
+
+- 390px.
+- 375px.
+- 393px.
+- 430px.
+- 360px.
+- 320px.
+
+Use carefully controlled:
+
+- Frame widths.
+- Internal padding.
+- Number typography.
+- Unit label typography.
+- Horizontal gaps.
+- Outer margins.
+
+Ensure all four frames remain visible and readable.
+
+Use responsive sizing to accommodate narrow devices.
+
+Do not allow horizontal overflow.
+
+If a narrow-screen adjustment is necessary, reduce decorative spacing before changing the four-column arrangement.
+
+## 14. Countdown typography
+
+Use the existing approved font system.
+
+Use Lora for the countdown numbers unless the reference inspection indicates another approved font is more appropriate.
+
+Use Libre Baskerville or Lora for the unit labels according to the reference.
+
+Maintain:
+
+- Deep maroon text.
+- Clear numerical hierarchy.
+- Balanced font weight.
+- Consistent number alignment.
+- Readable unit labels.
+- Appropriate spacing.
+
+Use tabular-nums or an equivalent stable numerical layout where supported.
+
+Prevent the countdown frames from changing dimensions as the numbers update.
+
+Support three-digit or larger day counts without clipping.
+
+Do not artificially cap the remaining days at 99.
+
+Hours, minutes and seconds should use two-digit formatting.
+
+## 15. Countdown functionality
+
+Create:
+
+components/ui/CountdownTimer.tsx
+
+Implement the countdown as an isolated client component using the appropriate 'use client' boundary.
+
+Use the existing centralized configuration:
+
+lib/wedding-config.ts
+
+The actual wedding date and time must be configurable from a single location.
+
+Preserve the existing weddingDateTime property if already defined.
+
+Do not create duplicate wedding date configurations.
+
+The actual wedding date remains unconfirmed.
+
+Keep weddingDateTime nullable until the project owner provides the confirmed wedding date and time.
+
+Do not use February 26, 2026 from the reference as the live countdown target.
+
+That reference date is not confirmed and has already passed.
+
+## 16. Timezone handling
+
+The wedding countdown must use Indian Standard Time.
+
+Timezone:
+
+Asia/Kolkata
+
+UTC offset:
+
++05:30
+
+When the actual wedding date is provided, store it as an unambiguous ISO 8601 timestamp containing the explicit timezone offset.
+
+Expected configuration format:
+
+YYYY-MM-DDTHH:mm:ss+05:30
+
+Do not interpret the wedding date using the visitor's local timezone.
+
+The countdown must represent the same remaining duration for visitors in India and international locations.
+
+Calculate the remaining duration using the absolute target timestamp and Date.now().
+
+Do not manually add or subtract five hours and thirty minutes after parsing an offset-aware timestamp.
+
+## 17. Countdown calculation logic
+
+Calculate:
+
+remainingMilliseconds = targetTimestamp - Date.now()
+
+Clamp remainingMilliseconds to zero when the wedding time is reached.
+
+Derive:
+
+- Total remaining days.
+- Remaining hours within the current day.
+- Remaining minutes within the current hour.
+- Remaining seconds within the current minute.
+
+Use integer calculations.
+
+Recalculate from the actual current time on every update.
+
+Do not simply decrement the previous countdown state by one second.
+
+This prevents cumulative timer drift when the browser throttles background tabs or the device temporarily sleeps.
+
+## 18. Countdown states
+
+Support the following states.
+
+### State A — Wedding date not configured
+
+Display the reference demonstration values:
+
+68 / 14 / 32 / 16
+
+Clearly identify them as preview-only values in development.
+
+Do not start a fake countdown.
+
+For production, do not present these demonstration values as real wedding information.
+
+If the wedding date remains unconfigured, preserve the ornamental frames using a neutral placeholder and display an appropriate message indicating that the wedding date will be announced.
+
+### State B — Valid future wedding date
+
+Display the actual remaining duration.
+
+Update the countdown approximately once per second.
+
+### State C — Wedding date reached or passed
+
+Stop the countdown at:
+
+00 / 00 / 00 / 00
+
+Never display negative values.
+
+Do not restart the countdown automatically.
+
+Preserve the ornamental composition.
+
+### State D — Invalid date configuration
+
+Handle invalid timestamps gracefully.
+
+Do not render NaN, undefined or broken countdown values.
+
+Report configuration errors in development without breaking the entire invitation.
+
+## 19. Countdown lifecycle and hydration safety
+
+The countdown must be compatible with the existing Next.js App Router architecture and cacheComponents configuration.
+
+Requirements:
+
+- Avoid hydration mismatches.
+- Use deterministic initial rendering.
+- Initialize time-dependent state appropriately on the client.
+- Use only one timer for all four countdown units.
+- Clean up the timer on component unmount.
+- Remain safe under React Strict Mode.
+- Stop unnecessary updates when the countdown reaches zero.
+- Recalculate immediately when a background tab becomes visible.
+- Avoid stale interval closures.
+- Do not rerender the entire page every second.
+
+Keep countdown state isolated from decorative artwork and the global animation provider.
+
+The timer must not trigger ScrollTrigger refreshes every second.
+
+Do not restart GSAP or Lenis instances when countdown values change.
+
+## 20. Countdown animation restrictions
+
+The countdown numbers must update naturally.
+
+Do not implement:
+
+- Flip-clock effects.
+- Rolling number animations.
+- Sliding digits.
+- Pulsating numbers.
+- Continuous scaling.
+- Repeated fade transitions every second.
+- Animated ornamental frames.
+
+The countdown should remain visually calm and readable.
+
+Only the initial entrance reveal will be implemented during Phase 5.5.
+
+## 21. Right-center foliage
+
+Use:
+
+right-center-leaf.png
+
+Inspect the original reference to determine its correct position.
+
+Recreate the natural foliage visible along the right side of the composition.
+
+Maintain:
+
+- Original proportions.
+- Organic placement.
+- Balanced visual weight.
+- Clear separation from countdown information.
+- Clear separation from venue information.
+
+Do not allow the foliage to obscure countdown numbers or the Get Directions button.
+
+Do not implement continuous movement or parallax.
+
+## 22. Venue heading
+
+Recreate the approved reference text:
+
+Where We Celebrate
+
+Use MonteCarlo for the calligraphic heading.
+
+Use a semantic H3 or appropriate heading level beneath the Countdown section.
+
+Maintain:
+
+- Deep maroon typography.
+- Centered alignment.
+- Elegant calligraphic proportions.
+- Natural spacing from the countdown frames.
+- Unclipped calligraphic swashes.
+
+Do not introduce excessive blank space between the Countdown and Venue compositions.
+
+The two compositions must feel like one cohesive section.
+
+## 23. Ornamental venue address frame
+
+Use:
+
+address-frame.png
+
+Recreate the original ornamental venue information frame.
+
+Inspect:
+
+- Natural frame dimensions.
+- Transparent interior.
+- Ornamental borders.
+- Decorative corners.
+- Internal usable content area.
+
+Position the venue information inside the frame using semantic HTML.
+
+Do not flatten the venue text into an image.
+
+Do not recreate the original frame using generic CSS borders.
+
+Do not add another frame around the supplied artwork.
+
+Preserve original proportions wherever possible.
+
+Allow the venue content to remain readable on narrow mobile screens.
+
+## 24. Venue information
+
+Recreate the approved reference content:
+
+Sapthapadi Palace
+
+West of Chord Road, Rajajinagar, Bangalore, Karnataka.
+
+Use lib/wedding-config.ts as the centralized source of editable venue information.
+
+Preserve the reference spelling and wording.
+
+Treat this venue information as reference content until confirmed by the project owner.
+
+Do not invent:
+
+- Additional street addresses.
+- Postal codes.
+- Venue coordinates.
+- Phone numbers.
+- Venue websites.
+- Verified Google Maps place identifiers.
+
+Use Lora for the venue name.
+
+Use Libre Baskerville for the address.
+
+Maintain centered alignment and readable text wrapping.
+
+## 25. Location pin
+
+Recreate the small location pin visible in the reference.
+
+First inspect whether the location pin is already included in address-frame.png or another original asset.
+
+If it is included, preserve the original artwork.
+
+If it is not included, use a lightweight inline SVG location pin matching the reference's visual style.
+
+Use the existing maroon and antique gold color palette.
+
+Do not install an icon library solely for this single icon.
+
+Do not use a generic emoji location pin.
+
+Treat the icon as decorative because the venue information is already provided as text.
+
+## 26. Get Directions button
+
+Use:
+
+direction-bg.png
+
+Recreate the original maroon-and-gold ornamental Get Directions button.
+
+Preserve the exact reference text:
+
+Get Directions
+
+Use the original button background artwork.
+
+Do not replace it with a generic rounded rectangle.
+
+Render the button label as semantic HTML.
+
+Maintain:
+
+- Original ornamental proportions.
+- Clear text contrast.
+- Centered label.
+- Comfortable mobile touch target.
+- Visible keyboard focus state.
+- Natural placement within or beneath the venue composition according to the reference.
+
+The interactive touch target should be at least 44 × 44 CSS pixels.
+
+Do not allow decorative overlays to intercept touch events.
+
+## 27. Google Maps functionality
+
+Implement Get Directions as a functional accessible anchor link.
+
+Use a centrally configured Google Maps URL when the project owner provides a verified venue link.
+
+Until a verified link is provided, construct a Google Maps search URL using the reference venue name and address.
+
+Use the supported URL format:
+
+https://www.google.com/maps/search/?api=1&query=ENCODED_VENUE_NAME_AND_ADDRESS
+
+Encode the query using encodeURIComponent.
+
+The search query should include:
+
+Sapthapadi Palace, West of Chord Road, Rajajinagar, Bangalore, Karnataka, India
+
+Do not invent latitude or longitude coordinates.
+
+Do not claim that the venue pin has been verified.
+
+Open Google Maps in a new tab or appropriate external browser context.
+
+Use appropriate rel attributes for external links.
+
+Do not request the visitor's location permission.
+
+Do not require a Google Maps API key.
+
+Do not install a Google Maps SDK.
+
+Do not embed a heavy interactive map.
+
+The link should allow visitors to locate the venue and access directions using Google Maps.
+
+## 28. Venue mobile layout
+
+The venue composition must remain readable at all primary mobile widths.
+
+Ensure:
+
+- Venue name fits naturally inside the frame.
+- Address wraps without clipping.
+- Location pin remains correctly positioned.
+- Get Directions button is easy to tap.
+- Decorative artwork does not overlap the text.
+- Ornamental frame corners remain visible.
+- No horizontal overflow.
+- No unnecessary vertical spacing.
+
+Use responsive typography and controlled content padding.
+
+Do not shrink the address text excessively merely to fit a fixed-size frame.
+
+Prioritize readability and functionality while maintaining the reference composition.
+
+## 29. Lower-left floral composition
+
+Use:
+
+- bottom-left-floral.png
+- bottom-left-floral-2.png
+
+Inspect both assets individually.
+
+Determine their intended overlap and visual roles from the reference.
+
+Recreate the lower-left floral arrangement.
+
+Maintain:
+
+- Natural flower proportions.
+- Original colors.
+- Organic overlap.
+- Balanced visual scale.
+- Natural integration with the warm canvas.
+
+Do not assume that both assets should occupy the same position.
+
+Do not introduce unnecessary duplication.
+
+## 30. Lower-right floral and silk composition
+
+Use:
+
+- bottom-right-floral.png
+- bottom-right-saree.png
+
+Recreate the lower-right floral and maroon silk composition visible in the reference.
+
+Requirements:
+
+- Preserve natural silk folds.
+- Preserve gold ornamental borders.
+- Maintain original artwork proportions.
+- Preserve floral details.
+- Avoid visible rectangular boundaries.
+- Avoid covering venue information.
+- Avoid obstructing the Get Directions button.
+
+Prepare this artwork for the future transition into the Closing section.
+
+Do not implement continuous fabric movement or section parallax.
+
+## 31. Layer architecture
+
+Create a logical stacking hierarchy based on the actual reference screenshot.
+
+The composition should contain:
+
+- Continuous warm background.
+- Upper floral decorations.
+- Central lotus ornament.
+- Countdown heading.
+- Ornamental divider.
+- Four countdown frames.
+- Countdown numbers and labels.
+- Right-center foliage.
+- Venue heading.
+- Ornamental venue frame.
+- Location pin.
+- Venue information.
+- Get Directions button.
+- Lower-left floral artwork.
+- Lower-right floral artwork.
+- Lower-right silk drape.
+
+Determine the final z-index hierarchy according to actual artwork overlap.
+
+Use stable outer positioning wrappers and independent reveal targets.
+
+Add meaningful identifiers such as:
+
+- data-countdown-layer="top-left-floral"
+- data-countdown-layer="top-right-floral"
+- data-countdown-layer="countdown-heading"
+- data-countdown-layer="days"
+- data-countdown-layer="hours"
+- data-countdown-layer="minutes"
+- data-countdown-layer="seconds"
+- data-countdown-layer="right-center-leaf"
+- data-countdown-layer="venue-heading"
+- data-countdown-layer="venue-frame"
+- data-countdown-layer="venue-information"
+- data-countdown-layer="directions-button"
+- data-countdown-layer="bottom-left-floral"
+- data-countdown-layer="bottom-left-floral-2"
+- data-countdown-layer="bottom-right-floral"
+- data-countdown-layer="bottom-right-silk"
+
+Keep static layout positioning separate from future animation transforms.
+
+Do not activate final animations.
+
+## 32. Mobile-first section proportions
+
+Calculate the actual dimensions and aspect ratio of references/section-5.png.
+
+Use the normalized positions of the reference elements as the starting point.
+
+Do not blindly copy the section heights from previous sections.
+
+Allow the Countdown and Venue composition to unfold naturally during scrolling.
+
+Avoid:
+
+- Excessive vertical padding.
+- Large gaps between the countdown and venue.
+- Oversized decorative artwork.
+- Artificially compressed countdown frames.
+- Fixed heights that clip venue information.
+- Unnecessary blank space.
+- Excessive spacing below the directions button.
+
+Maintain a cohesive composition from the upper floral decorations to the lower silk artwork.
+
+## 33. Primary responsive targets
+
+Prioritize:
+
+- 390 × 844 — Primary mobile target.
+- 375 × 812.
+- 393 × 852.
+- 430 × 932.
+- 360 × 800.
+- 320px minimum supported width.
+
+Ensure:
+
+- No horizontal overflow.
+- No clipped calligraphy.
+- No clipped countdown frames.
+- No clipped venue address.
+- No distorted artwork.
+- Stable countdown dimensions.
+- Readable typography.
+- Accessible touch interaction.
+- Natural native touch scrolling.
+
+Support Android Chrome and iOS Safari.
+
+Desktop and tablet must remain functional, readable and visually presentable.
+
+Detailed desktop art direction remains deferred until Phase 6.
+
+Do not compromise mobile composition to improve desktop appearance.
+
+## 34. Approved animation direction — mandatory
+
+Preserve Approved Animation Blueprint V2.
+
+The Countdown and Venue section uses:
+
+ELEGANT SCROLL REVEALS ONLY.
+
+Do not implement:
+
+- Scroll-linked countdown parallax.
+- Scroll-linked venue parallax.
+- Floating countdown frames.
+- Continuous decorative movement.
+- Pinned sequences.
+- Scroll hijacking.
+- Repeated number entrance animations.
+- Mouse-follow effects.
+- Animated map interactions.
+
+Once the countdown frames and venue information have revealed, they must remain stationary.
+
+Any separately approved section-boundary transition must not move the functional countdown or venue content.
+
+## 35. Future animation sequence — Phase 5.5
+
+Prepare independent animation targets for the following sequence:
+
+Step 1:
+Reveal the lotus ornament and Countdown heading.
+
+Step 2:
+Reveal "TO OUR WEDDING" and the ornamental divider.
+
+Step 3:
+Reveal the four countdown frames sequentially from left to right.
+
+Step 4:
+Reveal "Where We Celebrate".
+
+Step 5:
+Reveal the ornamental venue frame and venue information.
+
+Step 6:
+Reveal the Get Directions button.
+
+Step 7:
+Allow the lower decorative artwork to lead naturally into the Closing section.
+
+The sequence should follow natural scrolling progress.
+
+Do not require visitors to stop scrolling for animations to complete.
+
+Do not implement these timelines during Phase 4.5.
+
+All content must remain visible in its intended static state.
+
+## 36. Future reveal animation parameters
+
+Use the existing ScrollReveal architecture during Phase 5.5.
+
+Initial animation parameters:
+
+- Opacity: 0 to 1.
+- Vertical entrance: approximately 20–24px to 0.
+- Duration: approximately 0.7–0.8 seconds.
+- Stagger: approximately 0.10–0.12 seconds.
+- Easing: power3.out.
+- Reveal behavior: once only.
+- No scrubbed transforms on functional content.
+- No replay when scrolling upward.
+- No continuous movement after reveal.
+
+These are initial parameters and may be tuned later for mobile performance.
+
+Do not implement final animations during this phase.
+
+## 37. Future fast-scroll behavior
+
+Prepare the section to support:
+
+- Rapid mobile touch scrolling.
+- Sudden direction changes.
+- Native inertial scrolling.
+- Fast scrolling past the entire section.
+- Returning to previously revealed content.
+- Reduced-motion preferences.
+
+Future reveal logic must ensure:
+
+- No permanently invisible countdown frames.
+- No permanently invisible venue information.
+- No inaccessible Get Directions button.
+- No flickering.
+- No queued entrance animations.
+- No scroll hijacking.
+- No mobile pinning.
+- No layout shifts.
+
+Countdown updates must remain independent of reveal animations.
+
+Preserve the existing GSAP, ScrollTrigger and Lenis foundation.
+
+## 38. Mobile performance requirements
+
+Use the existing optimized WebP derivatives.
+
+Provide accurate responsive image sizes and explicit image dimensions.
+
+Do not assign high fetch priority to all Countdown assets.
+
+Use appropriate near-viewport lazy loading.
+
+Ensure the section is ready as visitors approach the end of the Gallery.
+
+Avoid:
+
+- Multiple countdown timers.
+- Page-wide rerenders every second.
+- Unnecessary React state.
+- Unnecessary scroll listeners.
+- Permanent will-change declarations.
+- Excessive GPU layer promotion.
+- Animated filters.
+- Large blur effects.
+- Heavy map libraries.
+- Unnecessary dependencies.
+
+Preserve native mobile touch scrolling.
+
+## 39. Accessibility and semantic structure
+
+Use semantic HTML for all meaningful content.
+
+Requirements:
+
+- Appropriate section heading hierarchy.
+- Accessible countdown unit labels.
+- Meaningful venue name and address.
+- Functional anchor element for Get Directions.
+- Visible keyboard focus state.
+- Adequate text contrast.
+- Empty alternative text for decorative artwork.
+- Appropriate touch target dimensions.
+
+Do not configure a live region that announces every countdown update to screen readers.
+
+Avoid announcing changing seconds continuously.
+
+Provide accessible countdown information without interrupting the visitor's reading experience.
+
+Preserve reduced-motion accessibility.
+
+## 40. Main page integration
+
+Update the existing main page composition so the completed Countdown and Venue section appears immediately after the Gallery.
+
+The visitor should experience:
+
+Hero → Meet Our Couple → Wedding Schedule → Gallery → Countdown and Venue
+
+All five sections must feel like chapters of the same continuous illustrated invitation.
+
+Preserve the remaining Closing structural shell.
+
+Do not add diagnostic labels or development controls inside the production artwork.
+
+## 41. Functional countdown testing
+
+Test the countdown logic using temporary test inputs without permanently modifying the actual wedding configuration.
+
+Verify:
+
+- Null wedding date.
+- Valid future wedding date.
+- Invalid date.
+- Past wedding date.
+- Exactly zero remaining duration.
+- More than 99 remaining days.
+- Transition from 01 second to 00 seconds.
+- Minute rollover.
+- Hour rollover.
+- Day rollover.
+- Correct timezone interpretation.
+- Timer cleanup.
+- No negative numbers.
+- No NaN values.
+- Stable numerical alignment.
+
+Where browser testing is available, also verify background-tab recovery and hydration behavior.
+
+Do not leave a temporary test wedding date in the final configuration.
+
+## 42. Directions functionality testing
+
+Verify:
+
+- Correct venue configuration.
+- Correct Google Maps URL construction.
+- Correct URL encoding.
+- Functional external anchor.
+- Appropriate external link attributes.
+- Accessible button label.
+- No decorative overlay blocking interaction.
+
+If browser interaction testing is available, verify that the button opens the intended Google Maps search.
+
+Do not claim that the exact venue location is verified unless a confirmed venue link has been supplied.
+
+## 43. Technical validation
+
+Run:
+
+- npx tsc --noEmit
+- npm run lint
+- npm run build
+
+Verify:
+
+- All 12 original Countdown assets.
+- All corresponding optimized WebP paths.
+- Original PNG preservation.
+- Correct ornamental frame reuse.
+- Responsive four-column countdown arrangement.
+- Centralized wedding date configuration.
+- Centralized venue configuration.
+- Correct IST handling.
+- Countdown lifecycle and cleanup.
+- Functional Google Maps link.
+- Semantic HTML.
+- Existing Hero preservation.
+- Existing Couple preservation.
+- Existing Wedding Schedule preservation.
+- Existing Gallery preservation.
+- Existing animation architecture preservation.
+- No unnecessary dependency changes.
+- No premature cinematic animation implementation.
+
+Perform actual browser testing if available.
+
+If browser testing is unavailable, explicitly report the limitation.
+
+Do not claim verified mobile performance or pixel-perfect visual fidelity based solely on successful compilation or SSR markup.
+
+## 44. Required completion report
+
+Return a concise PHASE 4.5 COUNTDOWN AND VENUE COMPLETION REPORT containing:
+
+1. Implementation status.
+2. Files created or modified.
+3. Complete mapping of all 12 assets.
+4. Layer hierarchy.
+5. Typography implementation.
+6. Four-column countdown composition.
+7. Mobile-first composition strategy.
+8. Countdown component architecture.
+9. Wedding date configuration.
+10. IST timezone handling.
+11. Countdown states and fallback behavior.
+12. Timer lifecycle and hydration strategy.
+13. Countdown functional test results.
+14. Venue information implementation.
+15. Google Maps URL implementation.
+16. Get Directions accessibility.
+17. Gallery-to-Countdown transition.
+18. Image optimization and loading decisions.
+19. Future reveal animation target preparation.
+20. Reference comparison findings.
+21. TypeScript validation.
+22. ESLint validation.
+23. Production build results.
+24. Known limitations.
+25. Readiness for Phase 4.6.
+
+Do not request mandatory screenshots from the project owner.
+
+The project owner will provide screenshots only if visual corrections are required.
+
+Do not proceed to Phase 4.6 automatically.
+
+Wait for the next implementation instruction.
+
+Begin Phase 4.5 implementation now.
