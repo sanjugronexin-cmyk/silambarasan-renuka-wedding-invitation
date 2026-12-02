@@ -56,10 +56,27 @@ export function InvitationOpening({ children }: { readonly children: ReactNode }
           <button
             type="button"
             onClick={toggleMusic}
+            aria-label="Wedding music"
             aria-pressed={musicPlaying}
-            className="fixed bottom-4 right-4 z-50 rounded-full bg-[#681d1e] px-4 py-2 text-sm text-[#fff3d9] shadow-md"
+            className="fixed bottom-4 right-4 z-50 grid size-11 place-items-center rounded-full bg-[#681d1e] text-[#fff3d9] shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#681d1e]"
           >
-            Wedding music
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="size-5"
+            >
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+              {musicPlaying ? (
+                <path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+              ) : (
+                <path d="m16 9 6 6m0-6-6 6" />
+              )}
+            </svg>
           </button>
         </div>
       ) : (
